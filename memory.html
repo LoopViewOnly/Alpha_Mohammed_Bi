@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport configuration for responsive layout across mobile, tablet, and desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Hala Madrid! — Real Madrid Memories & History</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Cinzel for regal editorial headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Configure Tailwind theme tokens for Real Madrid's white, gold, and royal purple/navy palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif'],
+          },
+          colors: {
+            madrid: {
+              navy: '#0B132B',
+              navyLight: '#162247',
+              purple: '#4B2E83',
+              purpleDark: '#2E1A54',
+              gold: '#D4AF37',
+              goldLight: '#F3D778',
+              cream: '#FAF9F6',
+              slate: '#334155',
+            },
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(11, 19, 43, 0.12)',
+            cardHover: '0 20px 40px -12px rgba(75, 46, 131, 0.22)',
+            goldGlow: '0 0 25px rgba(212, 175, 55, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle styling and smooth transitions beyond Tailwind utilities */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF9F6;
+      color: #0B132B;
+      overflow-x: hidden;
+    }
+
+    /* Subtle crest-inspired geometric background pattern for hero */
+    .hero-pattern {
+      background-color: #0B132B;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(75, 46, 131, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(11, 19, 43, 0.96) 0%, rgba(28, 22, 66, 0.94) 55%, rgba(11, 19, 43, 0.98) 100%);
+    }
+
+    /* Smooth modal entrance */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    /* Custom scrollbar for long story modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-madrid-gold/30 selection:text-madrid-navy">
+
+  <!-- Toast / Status Banner (replaces native alert/confirm) -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"
+    aria-live="polite"
+  ></div>
+<nav class="bg-[#0C1830] text-white border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+
+    <div class="flex items-center gap-2 sm:gap-4">
+      <a
+        href="index.html"
+        class="px-3.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition"
+      >
+        Home
+      </a>
+      <a
+        href="game.html"
+        class="px-3.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition"
+      >
+        Game
+      </a>
+      <a
+        href="memory.html"
+        class="px-3.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition"
+      >
+        Memory
+      </a>
+    </div>
+  </div>
+</nav>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-madrid-navy/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Crest Lockup -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div
+          class="w-10 h-10 rounded-full bg-gradient-to-br from-madrid-purple via-madrid-navy to-madrid-navyLight border-2 border-madrid-gold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform"
+          aria-hidden="true"
+        >
+          <!-- Minimal Royal Crown / Star SVG -->
+          <svg class="w-5 h-5 text-madrid-goldLight" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 18h14v2H5v-2zm0-2l-2-9 5.5 4L12 5l3.5 6L21 7l-2 9H5z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base sm:text-lg tracking-wide text-madrid-navy block">
+            ¡Hala Madrid!
+          </span>
+          <span class="text-[11px] font-medium uppercase tracking-widest text-madrid-purple hidden sm:block">
+            Memory Archive
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation & Primary CTA -->
+      <nav class="flex items-center gap-2 sm:gap-5">
+        <a
+          href="#timeline"
+          class="text-sm font-medium text-madrid-slate hover:text-madrid-purple transition-colors py-2 px-1 hidden md:inline-block"
+        >
+          Timeline
+        </a>
+        <a
+          href="#memories-grid"
+          class="text-sm font-medium text-madrid-slate hover:text-madrid-purple transition-colors py-2 px-1 hidden md:inline-block"
+        >
+          Memories
+        </a>
+        <button
+          type="button"
+          id="openAddMemoryBtnHeader"
+          class="inline-flex items-center gap-2 rounded-full bg-madrid-navy hover:bg-madrid-purple text-white text-xs sm:text-sm font-semibold px-4 py-2.5 shadow-sm transition-all duration-200 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-madrid-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Add a Memory</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-pattern text-white relative overflow-hidden border-b-4 border-madrid-gold">
+    <!-- Decorative Gold Ring Accent -->
+    <div
+      class="hidden lg:block absolute -right-24 -top-24 w-96 h-96 rounded-full border border-madrid-gold/15 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="hidden lg:block absolute -right-12 -top-12 w-72 h-72 rounded-full border border-madrid-purple/40 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-madrid-gold/40 text-madrid-goldLight text-xs font-semibold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-madrid-gold"></span>
+          Since 1902 • Chamartín & Beyond
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white">
+          ¡Hala Madrid! <span class="text-madrid-goldLight block sm:inline mt-1 sm:mt-0">Every Night, Every Era.</span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+          Step inside a living archive of unforgettable Real Madrid nights—from early European triumphs and Galáctico magic to La Décima, late Bernabéu comebacks, and the personal matchday memories you carry in your heart.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+          <a
+            href="#memories-grid"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-madrid-gold hover:bg-madrid-goldLight text-madrid-navy font-bold text-sm sm:text-base px-6 py-3.5 shadow-goldGlow transition-all duration-200"
+          >
+            <span>Explore Memories</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            id="openAddMemoryBtnHero"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base px-6 py-3.5 transition-all duration-200 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-madrid-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span>Share Your Memory</span>
+          </button>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-madrid-goldLight">1902</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Club Founded</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-white" id="totalMemoriesStat">8</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Archived Memories</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-madrid-goldLight" id="personalMemoriesStat">0</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Personal Stories</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- Interactive Club Milestones Timeline -->
+    <section id="timeline" class="py-14 sm:py-16 bg-white border-b border-madrid-navy/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-madrid-purple">Club Chronology</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-madrid-navy mt-1">
+              Era Timeline & Milestones
+            </h2>
+          </div>
+          <p class="text-sm text-madrid-slate max-w-md">
+            Select an era to highlight its defining moment or filter matching memories below.
+          </p>
+        </div>
+
+        <!-- Interactive Era Selector Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="timelineCardsContainer">
+          <!-- Populated cleanly via JS so state stays synchronized -->
+        </div>
+
+        <!-- Active Timeline Spotlight Bar -->
+        <div
+          id="timelineSpotlight"
+          class="mt-6 rounded-2xl bg-madrid-cream border border-madrid-gold/40 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+        >
+          <div class="space-y-1 max-w-3xl">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span
+                id="spotlightYear"
+                class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-madrid-navy text-madrid-goldLight"
+              ></span>
+              <h3 id="spotlightTitle" class="font-display text-lg sm:text-xl font-bold text-madrid-navy"></h3>
+            </div>
+            <p id="spotlightSummary" class="text-sm sm:text-base text-madrid-slate leading-relaxed"></p>
+          </div>
+          <button
+            type="button"
+            id="spotlightJumpBtn"
+            class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-madrid-purple hover:bg-madrid-purpleDark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+          >
+            <span>View Related Memory</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs & Memories Grid -->
+    <section id="memories-grid" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header + Add Memory Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-madrid-purple">The Memory Vault</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-madrid-navy mt-1">
+              Unforgettable Moments
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            id="openAddMemoryBtnSection"
+            class="self-start sm:self-auto inline-flex items-center gap-2 rounded-xl bg-madrid-gold hover:bg-madrid-goldLight text-madrid-navy font-bold text-sm px-5 py-3 shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add a Memory</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div
+          role="tablist"
+          aria-label="Filter memories by category"
+          class="flex items-center gap-2 overflow-x-auto pb-2 mb-8 border-b border-madrid-navy/10"
+          id="categoryTabs"
+        >
+          <button
+            type="button"
+            role="tab"
+            data-category="All"
+            aria-selected="true"
+            class="filter-tab shrink-0 px-4 py-2.5 rounded-t-xl text-sm font-semibold transition-all cursor-pointer bg-madrid-navy text-white border-b-2 border-madrid-gold"
+          >
+            All Memories
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-category="European Nights"
+            aria-selected="false"
+            class="filter-tab shrink-0 px-4 py-2.5 rounded-t-xl text-sm font-semibold transition-all cursor-pointer text-madrid-slate hover:text-madrid-navy hover:bg-white border-b-2 border-transparent"
+          >
+            European Nights
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-category="Legends & Moments"
+            aria-selected="false"
+            class="filter-tab shrink-0 px-4 py-2.5 rounded-t-xl text-sm font-semibold transition-all cursor-pointer text-madrid-slate hover:text-madrid-navy hover:bg-white border-b-2 border-transparent"
+          >
+            Legends & Moments
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-category="Personal Memories"
+            aria-selected="false"
+            class="filter-tab shrink-0 px-4 py-2.5 rounded-t-xl text-sm font-semibold transition-all cursor-pointer text-madrid-slate hover:text-madrid-navy hover:bg-white border-b-2 border-transparent"
+          >
+            Personal Memories <span id="personalTabBadge" class="ml-1.5 px-2 py-0.5 text-xs rounded-full bg-madrid-purple/10 text-madrid-purple">0</span>
+          </button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div
+          id="memoriesContainer"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+        >
+          <!-- Memory cards are rendered here dynamically -->
+        </div>
+
+        <!-- Empty State (shown when Personal Memories has 0 items) -->
+        <div
+          id="emptyStateBox"
+          class="hidden rounded-3xl bg-white border border-dashed border-madrid-purple/40 p-10 sm:p-14 text-center max-w-xl mx-auto mt-6 shadow-card"
+        >
+          <div class="w-14 h-14 rounded-2xl bg-madrid-purple/10 text-madrid-purple mx-auto flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-madrid-navy">No Personal Memories Yet</h3>
+          <p class="text-sm sm:text-base text-madrid-slate mt-2">
+            Have you watched a dramatic late winner with family, visited the Bernabéu, or celebrated a trophy lift? Add your story—it stays saved in your browser.
+          </p>
+          <button
+            type="button"
+            id="emptyStateAddBtn"
+            class="mt-6 inline-flex items-center gap-2 rounded-full bg-madrid-navy hover:bg-madrid-purple text-white text-sm font-semibold px-6 py-3 transition-colors cursor-pointer"
+          >
+            <span>Write Your First Memory</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-madrid-navy text-slate-300 border-t-4 border-madrid-gold py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display text-base font-bold text-white tracking-wide">
+          ¡Hala Madrid y Nada Más!
+        </p>
+        <p class="text-xs text-slate-400 mt-1">
+          Fan-crafted memory archive • Personal entries are stored locally in your browser.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          id="openAddMemoryBtnFooter"
+          class="rounded-full bg-white/10 hover:bg-white/20 text-madrid-goldLight text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
+        >
+          + Add a Memory
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: READ FULL MEMORY DETAIL VIEW
+  ====================================================================== -->
+  <div
+    id="detailModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-madrid-navy/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailModalTitle"
+  >
+    <div
+      id="detailModalPanel"
+      class="modal-animate bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-madrid-gold/40"
+    >
+      <!-- Modal Top Banner -->
+      <div id="detailBanner" class="px-6 sm:px-8 py-6 bg-gradient-to-r from-madrid-navy via-madrid-purpleDark to-madrid-navy text-white relative">
+        <button
+          type="button"
+          id="closeDetailModalBtn"
+          aria-label="Close memory details"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2.5 flex-wrap pr-10">
+          <span
+            id="detailCategoryBadge"
+            class="px-3 py-1 rounded-full text-xs font-bold bg-madrid-gold text-madrid-navy uppercase tracking-wider"
+          ></span>
+          <span id="detailDate" class="text-xs sm:text-sm font-medium text-madrid-goldLight"></span>
+        </div>
+
+        <h3 id="detailModalTitle" class="font-display text-2xl sm:text-3xl font-bold mt-3 leading-snug"></h3>
+        <p id="detailSubtitle" class="text-sm text-slate-200 mt-1"></p>
+      </div>
+
+      <!-- Modal Scrollable Story Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto custom-scroll space-y-5 text-madrid-slate">
+        <div id="detailQuoteBox" class="rounded-2xl bg-madrid-cream border-l-4 border-madrid-gold p-4 italic text-madrid-navy text-sm sm:text-base">
+        </div>
+
+        <div id="detailStoryBody" class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 whitespace-pre-line">
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+          <span id="detailAuthorInfo" class="font-medium text-madrid-navy"></span>
+          <span id="detailVenueInfo"></span>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          id="deletePersonalMemoryBtn"
+          class="hidden inline-flex items-center gap-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span>Delete Memory</span>
+        </button>
+
+        <button
+          type="button"
+          id="closeDetailModalFooterBtn"
+          class="ml-auto rounded-xl bg-madrid-navy hover:bg-madrid-purple text-white text-sm font-semibold px-5 py-2.5 transition-colors cursor-pointer"
+        >
+          Close Story
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: ADD A PERSONAL MEMORY FORM (SAVED TO LOCALSTORAGE)
+  ====================================================================== -->
+  <div
+    id="addMemoryModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-madrid-navy/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addMemoryModalTitle"
+  >
+    <div
+      class="modal-animate bg-white rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-madrid-purple/30"
+    >
+      <!-- Header -->
+      <div class="px-6 py-5 bg-madrid-navy text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-madrid-goldLight">Personal Archive</span>
+          <h3 id="addMemoryModalTitle" class="font-display text-xl sm:text-2xl font-bold mt-0.5">
+            Add a Real Madrid Memory
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closeAddMemoryModalBtn"
+          aria-label="Close add memory form"
+          class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form Body -->
+      <form id="addMemoryForm" class="p-6 overflow-y-auto custom-scroll space-y-4" novalidate>
+        <div>
+          <label for="memoryTitle" class="block text-sm font-semibold text-madrid-navy mb-1">
+            Memory Headline <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="memoryTitle"
+            name="title"
+            required
+            placeholder="e.g., Watching the 93rd-minute header with my brother"
+            class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy outline-none transition"
+          />
+          <p id="titleError" class="hidden text-xs text-red-600 mt-1">Please enter a headline for your memory.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="memoryYear" class="block text-sm font-semibold text-madrid-navy mb-1">
+              Year / Season <span class="text-red-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="memoryYear"
+              name="year"
+              required
+              placeholder="e.g., 2014 or 2021/22"
+              class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy outline-none transition"
+            />
+            <p id="yearError" class="hidden text-xs text-red-600 mt-1">Please enter a year or season.</p>
+          </div>
+
+          <div>
+            <label for="memoryCategory" class="block text-sm font-semibold text-madrid-navy mb-1">
+              Category
+            </label>
+            <select
+              id="memoryCategory"
+              name="category"
+              class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy bg-white outline-none transition"
+            >
+              <option value="Personal Memories" selected>Personal Memories</option>
+              <option value="European Nights">European Nights</option>
+              <option value="Legends & Moments">Legends & Moments</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="memoryAuthor" class="block text-sm font-semibold text-madrid-navy mb-1">
+              Your Name / Nickname
+            </label>
+            <input
+              type="text"
+              id="memoryAuthor"
+              name="author"
+              placeholder="e.g., Madridista since '02"
+              class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="memoryPlace" class="block text-sm font-semibold text-madrid-navy mb-1">
+              Match or Location
+            </label>
+            <input
+              type="text"
+              id="memoryPlace"
+              name="place"
+              placeholder="e.g., Santiago Bernabéu / Living Room"
+              class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy outline-none transition"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="memoryQuote" class="block text-sm font-semibold text-madrid-navy mb-1">
+            Favorite Chant or Feeling
+          </label>
+          <input
+            type="text"
+            id="memoryQuote"
+            name="quote"
+            placeholder="e.g., The roar when the ball hit the back of the net shook the room."
+            class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label for="memoryStory" class="block text-sm font-semibold text-madrid-navy mb-1">
+            Your Story <span class="text-red-600">*</span>
+          </label>
+          <textarea
+            id="memoryStory"
+            name="story"
+            rows="5"
+            required
+            placeholder="Describe who you were with, how the match unfolded, and why this Real Madrid memory stays with you..."
+            class="w-full rounded-xl border border-slate-300 focus:border-madrid-purple focus:ring-2 focus:ring-madrid-purple/20 px-4 py-2.5 text-sm text-madrid-navy outline-none transition resize-y"
+          ></textarea>
+          <p id="storyError" class="hidden text-xs text-red-600 mt-1">Please write your memory story.</p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            id="cancelAddMemoryBtn"
+            class="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 rounded-xl bg-madrid-purple hover:bg-madrid-purpleDark text-white text-sm font-bold px-6 py-2.5 shadow-sm transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-madrid-goldLight" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Save Memory</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (STATE, TIMELINE, FILTERS, LOCALSTORAGE, MODALS)
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'hala_madrid_personal_memories_v1';
+
+      // Curated historical & iconic Real Madrid memories across categories
+      const HISTORICAL_MEMORIES = [
+        {
+          id: 'hist-1956-first-european-cup',
+          title: '1956: Five Straight Kings of Europe Begin',
+          year: '1956',
+          category: 'European Nights',
+          author: 'Club Chronicle',
+          place: 'Parc des Princes, Paris',
+          subtitle: 'Real Madrid 4–3 Stade de Reims — Dawn of a Continental Dynasty',
+          quote: '“From trailing by two goals in Paris to lifting the inaugural European Cup under floodlights.”',
+          story:
+            'In June 1956, Real Madrid stepped onto the pitch in Paris for the first European Cup final. Facing a fast, incisive Stade de Reims side that raced to a 2–0 lead, Los Blancos refused to lose composure.\n\nAlfredo Di Stéfano, Héctor Rial, and Marquitos turned the tide in an unforgettable 4–3 thriller. That night in Paris did not merely deliver the first trophy—it forged the club’s enduring European identity: never count Real Madrid out until the final whistle.',
+          featuredMemoryId: 'hist-1956-first-european-cup',
+        },
+        {
+          id: 'hist-1960-glasgow-final',
+          title: '1960: Hampden Park & The Fifth Crown',
+          year: '1960',
+          category: 'Legends & Moments',
+          author: 'Club Chronicle',
+          place: 'Hampden Park, Glasgow',
+          subtitle: 'Real Madrid 7–3 Eintracht Frankfurt — Footballing Poetry in Rain',
+          quote: '“One hundred and twenty-seven thousand spectators witnessed attacking brilliance that still defines golden-era football.”',
+          story:
+            'Before a roaring crowd in Glasgow, Alfredo Di Stéfano and Ferenc Puskás combined for seven goals between them—three for Di Stéfano and four for Puskás—in a dazzling 7–3 victory over Eintracht Frankfurt.\n\nSecuring five consecutive European Cups in five seasons set a standard of excellence and grace that echoes through every generation of Madridistas.',
+          featuredMemoryId: 'hist-1960-glasgow-final',
+        },
+        {
+          id: 'hist-2002-glasgow-volley',
+          title: '2002: Zidane’s Left-Footed Volley at Hampden',
+          year: '2002',
+          category: 'Legends & Moments',
+          author: 'Club Chronicle',
+          place: 'Hampden Park, Glasgow',
+          subtitle: 'Bayer Leverkusen 1–2 Real Madrid — The Novena & Pure Elegance',
+          quote: '“A high lob from Roberto Carlos, a body angled in mid-air, and a strike that seemed to bend time itself.”',
+          story:
+            'In the Galácticos era, few moments capture effortless artistry quite like Zinédine Zidane’s match-winning volley just before halftime in the 2002 Champions League final.\n\nWith the score tied 1–1 against Bayer Leverkusen, Roberto Carlos lofted a desperate high ball toward the edge of the area. Zidane adjusted his stride, leaned back, and unleashed a clean left-footed thunderbolt into the top corner, sealing Real Madrid’s ninth European crown.',
+          featuredMemoryId: 'hist-2002-glasgow-volley',
+        },
+        {
+          id: 'hist-2014-la-decima',
+          title: '2014: 92:48 — The Pursuit of La Décima',
+          year: '2014',
+          category: 'European Nights',
+          author: 'Club Chronicle',
+          place: 'Estádio da Luz, Lisbon',
+          subtitle: 'Real Madrid 4–1 Atlético Madrid (AET) — A Twelve-Year Wait Ends',
+          quote: '“Ninety-two minutes and forty-eight seconds on the clock—and Sergio Ramos rises above everyone.”',
+          story:
+            'For twelve years, the tenth European Cup—La Décima—had eluded Madrid. In Lisbon, Real Madrid trailed 1–0 deep into stoppage time as tension gripped every corner of the stadium.\n\nThen came Luka Modrić’s corner kick and Sergio Ramos’s soaring header at 92:48 to force extra time. Unburdened and unstoppable in the extra thirty minutes, Real Madrid surged to a 4–1 triumph with goals from Bale, Marcelo, and Cristiano Ronaldo.',
+          featuredMemoryId: 'hist-2014-la-decima',
+        },
+        {
+          id: 'hist-2022-bernabeu-comeback',
+          title: '2022: Magic Under the Roof of the Bernabéu',
+          year: '2022',
+          category: 'European Nights',
+          author: 'Club Chronicle',
+          place: 'Santiago Bernabéu, Madrid',
+          subtitle: 'Historic Knockout Comebacks — Where Time Moves Differently',
+          quote: '“When the Bernabéu roars as one, impossible scorelines begin to wobble.”',
+          story:
+            'The 2021/22 Champions League knockout run became instant folklore. Time and again, Real Madrid stared elimination in the face—only to ignite in breathtaking late bursts.\n\nFrom Rodrygo’s two-goal blitz in ninety seconds against Manchester City to Karim Benzema’s clinical extra-time penalty and relentless pressing, those nights proved that belief at the Bernabéu is never mere nostalgia—it is a force.',
+          featuredMemoryId: 'hist-2022-bernabeu-comeback',
+        },
+        {
+          id: 'hist-bernabeu-cathedral',
+          title: 'Chamartín’s Cathedral: Walking Up to the Bernabéu',
+          year: 'Timeless',
+          category: 'Legends & Moments',
+          author: 'Madridista Notes',
+          place: 'Paseo de la Castellana, Madrid',
+          subtitle: 'The Sound of the Anthem & White Shirts Filling the Street',
+          quote: '“Long before kickoff, the avenue hums with scarves, chants, and quiet reverence.”',
+          story:
+            'Stepping out of the metro and seeing the towering silhouette of the Santiago Bernabéu is a pilgrimage for fans from every continent.\n\nWhether you sit high in the upper tiers or near the touchline, the collective hush before a crucial free kick followed by a sudden explosion of white flags creates an atmosphere unlike anywhere else in football.',
+          featuredMemoryId: 'hist-bernabeu-cathedral',
+        },
+      ];
+
+      // Interactive Era Timeline definitions
+      const TIMELINE_ERAS = [
+        {
+          id: 'era-early',
+          year: '1956–1960',
+          shortLabel: 'Early European Era',
+          title: 'First Five European Crowns',
+          summary: 'Di Stéfano, Puskás, Gento, and Santiago Bernabéu establish Real Madrid as Europe’s benchmark club with five straight triumphs.',
+          linkedMemoryId: 'hist-1956-first-european-cup',
+        },
+        {
+          id: 'era-galacticos',
+          year: '2000–2006',
+          shortLabel: 'Galácticos Era',
+          title: 'Starlight & The Novena',
+          summary: 'Iconic superstars grace the white shirt, highlighted by Zidane’s unforgettable 2002 volley in Glasgow for the club’s ninth European title.',
+          linkedMemoryId: 'hist-2002-glasgow-volley',
+        },
+        {
+          id: 'era-decima',
+          year: '2014',
+          shortLabel: 'La Décima',
+          title: '92:48 in Lisbon',
+          summary: 'Sergio Ramos’s stoppage-time equalizer unlocks extra time and delivers the long-awaited tenth European Cup in dramatic fashion.',
+          linkedMemoryId: 'hist-2014-la-decima',
+        },
+        {
+          id: 'era-comebacks',
+          year: '2022–Present',
+          shortLabel: 'Comeback Nights',
+          title: 'Relentless Bernabéu Nights',
+          summary: 'Late-game magic, fearless youth blending with veteran leadership, and unforgettable European nights that keep writing history.',
+          linkedMemoryId: 'hist-2022-bernabeu-comeback',
+        },
+      ];
+
+      // Application state
+      let personalMemories = [];
+      let activeCategory = 'All';
+      let activeEraId = TIMELINE_ERAS[0].id;
+      let currentDetailMemoryId = null;
+
+      // DOM element references
+      const dom = {
+        timelineCardsContainer: document.getElementById('timelineCardsContainer'),
+        spotlightYear: document.getElementById('spotlightYear'),
+        spotlightTitle: document.getElementById('spotlightTitle'),
+        spotlightSummary: document.getElementById('spotlightSummary'),
+        spotlightJumpBtn: document.getElementById('spotlightJumpBtn'),
+        categoryTabs: document.querySelectorAll('.filter-tab'),
+        memoriesContainer: document.getElementById('memoriesContainer'),
+        emptyStateBox: document.getElementById('emptyStateBox'),
+        emptyStateAddBtn: document.getElementById('emptyStateAddBtn'),
+        totalMemoriesStat: document.getElementById('totalMemoriesStat'),
+        personalMemoriesStat: document.getElementById('personalMemoriesStat'),
+        personalTabBadge: document.getElementById('personalTabBadge'),
+        toastContainer: document.getElementById('toastContainer'),
+
+        // Detail Modal
+        detailModal: document.getElementById('detailModal'),
+        closeDetailModalBtn: document.getElementById('closeDetailModalBtn'),
+        closeDetailModalFooterBtn: document.getElementById('closeDetailModalFooterBtn'),
+        deletePersonalMemoryBtn: document.getElementById('deletePersonalMemoryBtn'),
+        detailCategoryBadge: document.getElementById('detailCategoryBadge'),
+        detailDate: document.getElementById('detailDate'),
+        detailModalTitle: document.getElementById('detailModalTitle'),
+        detailSubtitle: document.getElementById('detailSubtitle'),
+        detailQuoteBox: document.getElementById('detailQuoteBox'),
+        detailStoryBody: document.getElementById('detailStoryBody'),
+        detailAuthorInfo: document.getElementById('detailAuthorInfo'),
+        detailVenueInfo: document.getElementById('detailVenueInfo'),
+
+        // Add Memory Modal & Form
+        addMemoryModal: document.getElementById('addMemoryModal'),
+        closeAddMemoryModalBtn: document.getElementById('closeAddMemoryModalBtn'),
+        cancelAddMemoryBtn: document.getElementById('cancelAddMemoryBtn'),
+        addMemoryForm: document.getElementById('addMemoryForm'),
+        memoryTitle: document.getElementById('memoryTitle'),
+        memoryYear: document.getElementById('memoryYear'),
+        memoryCategory: document.getElementById('memoryCategory'),
+        memoryAuthor: document.getElementById('memoryAuthor'),
+        memoryPlace: document.getElementById('memoryPlace'),
+        memoryQuote: document.getElementById('memoryQuote'),
+        memoryStory: document.getElementById('memoryStory'),
+        titleError: document.getElementById('titleError'),
+        yearError: document.getElementById('yearError'),
+        storyError: document.getElementById('storyError'),
+      };
+
+      /**
+       * Safely loads personal memories from localStorage with defensive error handling.
+       */
+      function loadPersonalMemories() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(
+            (item) =>
+              item &&
+              typeof item.id === 'string' &&
+              typeof item.title === 'string' &&
+              typeof item.story === 'string'
+          );
+        } catch (err) {
+          console.error('Failed to load memories from localStorage:', err);
+          showToast('Could not read saved browser memories.', 'error');
+          return [];
+        }
+      }
+
+      /**
+       * Persists personal memories to localStorage.
+       */
+      function savePersonalMemories() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(personalMemories));
+          return true;
+        } catch (err) {
+          console.error('Failed to save memories to localStorage:', err);
+          showToast('Storage limit reached or browser storage is unavailable.', 'error');
+          return false;
+        }
+      }
+
+      /**
+       * Displays a non-blocking toast message instead of alert().
+       */
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const styles =
+          type === 'error'
+            ? 'bg-red-900 text-white border-red-400/40'
+            : 'bg-madrid-navy text-white border-madrid-gold/60';
+
+        toast.className = `pointer-events-auto rounded-2xl border px-4 py-3 shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 modal-animate ${styles}`;
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'text-white/75 hover:text-white font-bold px-1 cursor-pointer';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.textContent = '×';
+        closeBtn.addEventListener('click', () => toast.remove());
+
+        toast.appendChild(textSpan);
+        toast.appendChild(closeBtn);
+        dom.toastContainer.appendChild(toast);
+
+        window.setTimeout(() => {
+          if (toast.isConnected) {
+            toast.remove();
+          }
+        }, 3800);
+      }
+
+      /**
+       * Returns combined list of personal memories (newest first) and historical memories.
+       */
+      function getAllMemories() {
+        return [...personalMemories, ...HISTORICAL_MEMORIES];
+      }
+
+      /**
+       * Updates summary counters in hero and category tabs.
+       */
+      function updateStats() {
+        const total = HISTORICAL_MEMORIES.length + personalMemories.length;
+        const personalCount = personalMemories.length;
+
+        dom.totalMemoriesStat.textContent = String(total);
+        dom.personalMemoriesStat.textContent = String(personalCount);
+        dom.personalTabBadge.textContent = String(personalCount);
+      }
+
+      /**
+       * Renders the interactive timeline era cards and spotlight panel.
+       */
+      function renderTimeline() {
+        dom.timelineCardsContainer.innerHTML = '';
+
+        TIMELINE_ERAS.forEach((era) => {
+          const isSelected = era.id === activeEraId;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `text-left rounded-2xl p-4 sm:p-5 border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+            isSelected
+              ? 'bg-madrid-navy text-white border-madrid-gold shadow-card ring-2 ring-madrid-gold/40'
+              : 'bg-madrid-cream/80 hover:bg-white text-madrid-navy border-madrid-navy/15 hover:border-madrid-purple/40'
+          }`;
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2 mb-2';
+
+          const yearBadge = document.createElement('span');
+          yearBadge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${
+            isSelected
+              ? 'bg-madrid-gold text-madrid-navy'
+              : 'bg-madrid-purple/10 text-madrid-purple'
+          }`;
+          yearBadge.textContent = era.year;
+
+          const eraTag = document.createElement('span');
+          eraTag.className = `text-[11px] font-semibold uppercase tracking-wider ${
+            isSelected ? 'text-madrid-goldLight' : 'text-slate-500'
+          }`;
+          eraTag.textContent = era.shortLabel;
+
+          topRow.appendChild(yearBadge);
+          topRow.appendChild(eraTag);
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = `font-display text-base sm:text-lg font-bold leading-snug ${
+            isSelected ? 'text-white' : 'text-madrid-navy'
+          }`;
+          titleEl.textContent = era.title;
+
+          card.appendChild(topRow);
+          card.appendChild(titleEl);
+
+          card.addEventListener('click', () => {
+            activeEraId = era.id;
+            renderTimeline();
+          });
+
+          dom.timelineCardsContainer.appendChild(card);
+        });
+
+        const currentEra = TIMELINE_ERAS.find((e) => e.id === activeEraId) || TIMELINE_ERAS[0];
+        dom.spotlightYear.textContent = currentEra.year;
+        dom.spotlightTitle.textContent = currentEra.title;
+        dom.spotlightSummary.textContent = currentEra.summary;
+        dom.spotlightJumpBtn.dataset.targetMemoryId = currentEra.linkedMemoryId;
+      }
+
+      /**
+       * Creates a clean preview excerpt from a story.
+       */
+      function getExcerpt(text, maxLength = 155) {
+        const clean = text.replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxLength) return clean;
+        return clean.slice(0, maxLength).trimEnd() + '…';
+      }
+
+      /**
+       * Renders a single memory card element.
+       */
+      function createMemoryCard(memory) {
+        const isPersonal = Boolean(memory.isPersonal);
+
+        const article = document.createElement('article');
+        article.className =
+          'group bg-white rounded-2xl border border-madrid-navy/10 hover:border-madrid-purple/40 shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col justify-between overflow-hidden';
+
+        // Top accent bar (gold/purple for personal, navy/gold for club history)
+        const accentBar = document.createElement('div');
+        accentBar.className = isPersonal
+          ? 'h-1.5 w-full bg-gradient-to-r from-madrid-purple via-madrid-gold to-madrid-purple'
+          : 'h-1.5 w-full bg-gradient-to-r from-madrid-navy via-madrid-gold to-madrid-navyLight';
+        article.appendChild(accentBar);
+
+        const body = document.createElement('div');
+        body.className = 'p-6 flex-1 flex flex-col';
+
+        // Metadata header row
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex items-center justify-between gap-2 mb-3 flex-wrap';
+
+        const categoryBadge = document.createElement('span');
+        categoryBadge.className = isPersonal
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-madrid-purple/10 text-madrid-purple'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-madrid-navy/5 text-madrid-navy border border-madrid-navy/10';
+        categoryBadge.textContent = memory.category || 'Personal Memories';
+
+        const yearText = document.createElement('span');
+        yearText.className = 'text-xs font-semibold text-madrid-gold bg-madrid-navy px-2.5 py-1 rounded-full';
+        yearText.textContent = memory.year || 'Memory';
+
+        metaRow.appendChild(categoryBadge);
+        metaRow.appendChild(yearText);
+        body.appendChild(metaRow);
+
+        // Headline
+        const titleEl = document.createElement('h3');
+        titleEl.className =
+          'font-display text-lg sm:text-xl font-bold text-madrid-navy group-hover:text-madrid-purple transition-colors leading-snug';
+        titleEl.textContent = memory.title;
+        body.appendChild(titleEl);
+
+        // Place / Subtitle
+        if (memory.place || memory.subtitle) {
+          const placeEl = document.createElement('p');
+          placeEl.className = 'text-xs font-medium text-slate-500 mt-1.5';
+          placeEl.textContent = memory.place ? `📍 ${memory.place}` : memory.subtitle;
+          body.appendChild(placeEl);
+        }
+
+        // Story Excerpt
+        const excerptEl = document.createElement('p');
+        excerptEl.className = 'mt-3 text-sm text-madrid-slate leading-relaxed flex-1';
+        excerptEl.textContent = getExcerpt(memory.story);
+        body.appendChild(excerptEl);
+
+        // Footer row inside card
+        const footerRow = document.createElement('div');
+        footerRow.className = 'mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3';
+
+        const authorSpan = document.createElement('span');
+        authorSpan.className = 'text-xs font-medium text-slate-500 truncate';
+        authorSpan.textContent = memory.author ? `By ${memory.author}` : 'Madridista';
+
+        const readBtn = document.createElement('button');
+        readBtn.type = 'button';
+        readBtn.className =
+          'shrink-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-madrid-purple hover:text-madrid-navy transition-colors cursor-pointer';
+        readBtn.innerHTML =
+          '<span>Read Story</span><svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
+        readBtn.addEventListener('click', () => openDetailModal(memory.id));
+
+        footerRow.appendChild(authorSpan);
+        footerRow.appendChild(readBtn);
+        body.appendChild(footerRow);
+
+        article.appendChild(body);
+
+        // Allow clicking the card body (outside buttons) to open the detail view smoothly
+        article.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          openDetailModal(memory.id);
+        });
+        article.classList.add('cursor-pointer');
+
+        return article;
+      }
+
+      /**
+       * Renders filtered memory cards into the grid.
+       */
+      function renderMemories() {
+        const all = getAllMemories();
+        const filtered =
+          activeCategory === 'All'
+            ? all
+            : all.filter((item) => item.category === activeCategory);
+
+        dom.memoriesContainer.innerHTML = '';
+
+        if (filtered.length === 0) {
+          dom.memoriesContainer.classList.add('hidden');
+          dom.emptyStateBox.classList.remove('hidden');
+          return;
+        }
+
+        dom.emptyStateBox.classList.add('hidden');
+        dom.memoriesContainer.classList.remove('hidden');
+
+        const fragment = document.createDocumentFragment();
+        filtered.forEach((memory) => {
+          fragment.appendChild(createMemoryCard(memory));
+        });
+        dom.memoriesContainer.appendChild(fragment);
+      }
+
+      /**
+       * Updates active tab styling and re-renders memories.
+       */
+      function setActiveCategory(category) {
+        activeCategory = category;
+
+        dom.categoryTabs.forEach((tab) => {
+          const isSelected = tab.dataset.category === category;
+          tab.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            tab.className =
+              'filter-tab shrink-0 px-4 py-2.5 rounded-t-xl text-sm font-semibold transition-all cursor-pointer bg-madrid-navy text-white border-b-2 border-madrid-gold';
+          } else {
+            tab.className =
+              'filter-tab shrink-0 px-4 py-2.5 rounded-t-xl text-sm font-semibold transition-all cursor-pointer text-madrid-slate hover:text-madrid-navy hover:bg-white border-b-2 border-transparent';
+          }
+        });
+
+        renderMemories();
+      }
+
+      /**
+       * Opens the modal showing a full memory story.
+       */
+      function openDetailModal(memoryId) {
+        const memory = getAllMemories().find((m) => m.id === memoryId);
+        if (!memory) {
+          showToast('Memory story could not be found.', 'error');
+          return;
+        }
+
+        currentDetailMemoryId = memory.id;
+
+        dom.detailCategoryBadge.textContent = memory.category || 'Memory';
+        dom.detailDate.textContent = memory.year ? `Year / Era: ${memory.year}` : '';
+        dom.detailModalTitle.textContent = memory.title;
+        dom.detailSubtitle.textContent = memory.subtitle || '';
+
+        if (memory.quote && memory.quote.trim()) {
+          dom.detailQuoteBox.textContent = memory.quote.trim();
+          dom.detailQuoteBox.classList.remove('hidden');
+        } else {
+          dom.detailQuoteBox.classList.add('hidden');
+        }
+
+        dom.detailStoryBody.textContent = memory.story;
+        dom.detailAuthorInfo.textContent = memory.author ? `Shared by ${memory.author}` : 'Shared by a Madridista';
+        dom.detailVenueInfo.textContent = memory.place ? `Location: ${memory.place}` : '';
+
+        // Only personal memories saved by the user can be deleted
+        if (memory.isPersonal) {
+          dom.deletePersonalMemoryBtn.classList.remove('hidden');
+        } else {
+          dom.deletePersonalMemoryBtn.classList.add('hidden');
+        }
+
+        dom.detailModal.classList.remove('hidden');
+        dom.detailModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      /**
+       * Closes the memory detail modal.
+       */
+      function closeDetailModal() {
+        dom.detailModal.classList.add('hidden');
+        dom.detailModal.classList.remove('flex');
+        currentDetailMemoryId = null;
+        if (dom.addMemoryModal.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      /**
+       * Deletes the currently viewed personal memory.
+       */
+      function handleDeleteCurrentPersonalMemory() {
+        if (!currentDetailMemoryId) return;
+        const target = personalMemories.find((m) => m.id === currentDetailMemoryId);
+        if (!target) return;
+
+        personalMemories = personalMemories.filter((m) => m.id !== currentDetailMemoryId);
+        savePersonalMemories();
+        updateStats();
+        renderMemories();
+        closeDetailModal();
+        showToast(`Removed "${target.title}" from your personal memories.`);
+      }
+
+      /**
+       * Opens the Add a Memory modal.
+       */
+      function openAddMemoryModal(presetCategory = null) {
+        clearFormErrors();
+        if (presetCategory) {
+          dom.memoryCategory.value = presetCategory;
+        }
+        dom.addMemoryModal.classList.remove('hidden');
+        dom.addMemoryModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(() => dom.memoryTitle.focus(), 50);
+      }
+
+      /**
+       * Closes the Add a Memory modal.
+       */
+      function closeAddMemoryModal() {
+        dom.addMemoryModal.classList.add('hidden');
+        dom.addMemoryModal.classList.remove('flex');
+        if (dom.detailModal.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function clearFormErrors() {
+        dom.titleError.classList.add('hidden');
+        dom.yearError.classList.add('hidden');
+        dom.storyError.classList.add('hidden');
+      }
+
+      /**
+       * Handles submission of a new personal memory.
+       */
+      function handleAddMemorySubmit(event) {
+        event.preventDefault();
+        clearFormErrors();
+
+        const title = dom.memoryTitle.value.trim();
+        const year = dom.memoryYear.value.trim();
+        const category = dom.memoryCategory.value;
+        const author = dom.memoryAuthor.value.trim() || 'Madridista Fan';
+        const place = dom.memoryPlace.value.trim();
+        const quote = dom.memoryQuote.value.trim();
+        const story = dom.memoryStory.value.trim();
+
+        let hasError = false;
+        if (!title) {
+          dom.titleError.classList.remove('hidden');
+          hasError = true;
+        }
+        if (!year) {
+          dom.yearError.classList.remove('hidden');
+          hasError = true;
+        }
+        if (!story) {
+          dom.storyError.classList.remove('hidden');
+          hasError = true;
+        }
+
+        if (hasError) {
+          showToast('Please fill in the required fields marked with *', 'error');
+          return;
+        }
+
+        const newMemory = {
+          id: 'personal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          title,
+          year,
+          category,
+          author,
+          place,
+          subtitle: place ? `${year} • ${place}` : year,
+          quote,
+          story,
+          isPersonal: true,
+          createdAt: new Date().toISOString(),
+        };
+
+        personalMemories.unshift(newMemory);
+        const saved = savePersonalMemories();
+        if (!saved) {
+          personalMemories.shift();
+          return;
+        }
+
+        updateStats();
+
+        // Switch to the memory's category if current filter wouldn't show it
+        if (activeCategory !== 'All' && activeCategory !== category) {
+          setActiveCategory(category);
+        } else {
+          renderMemories();
+        }
+
+        dom.addMemoryForm.reset();
+        dom.memoryCategory.value = 'Personal Memories';
+        closeAddMemoryModal();
+        showToast('Your Real Madrid memory has been saved!');
+
+        // Smooth scroll to memories section so the visitor sees their new card
+        document.getElementById('memories-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /**
+       * Binds all event listeners across the application.
+       */
+      function bindEvents() {
+        // Open Add Memory modal buttons
+        ['openAddMemoryBtnHeader', 'openAddMemoryBtnHero', 'openAddMemoryBtnSection', 'openAddMemoryBtnFooter'].forEach(
+          (id) => {
+            const btn = document.getElementById(id);
+            if (btn) {
+              btn.addEventListener('click', () => openAddMemoryModal('Personal Memories'));
+            }
+          }
+        );
+
+        dom.emptyStateAddBtn.addEventListener('click', () => openAddMemoryModal('Personal Memories'));
+
+        // Timeline spotlight jump button
+        dom.spotlightJumpBtn.addEventListener('click', () => {
+          const targetId = dom.spotlightJumpBtn.dataset.targetMemoryId;
+          if (targetId) {
+            setActiveCategory('All');
+            openDetailModal(targetId);
+          }
+        });
+
+        // Category filter tabs
+        dom.categoryTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            setActiveCategory(tab.dataset.category);
+          });
+        });
+
+        // Detail modal close & delete
+        dom.closeDetailModalBtn.addEventListener('click', closeDetailModal);
+        dom.closeDetailModalFooterBtn.addEventListener('click', closeDetailModal);
+        dom.deletePersonalMemoryBtn.addEventListener('click', handleDeleteCurrentPersonalMemory);
+
+        dom.detailModal.addEventListener('click', (e) => {
+          if (e.target === dom.detailModal) closeDetailModal();
+        });
+
+        // Add memory modal close & form submit
+        dom.closeAddMemoryModalBtn.addEventListener('click', closeAddMemoryModal);
+        dom.cancelAddMemoryBtn.addEventListener('click', closeAddMemoryModal);
+        dom.addMemoryForm.addEventListener('submit', handleAddMemorySubmit);
+
+        dom.addMemoryModal.addEventListener('click', (e) => {
+          if (e.target === dom.addMemoryModal) closeAddMemoryModal();
+        });
+
+        // Escape key closes open modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!dom.addMemoryModal.classList.contains('hidden')) {
+              closeAddMemoryModal();
+            } else if (!dom.detailModal.classList.contains('hidden')) {
+              closeDetailModal();
+            }
+          }
+        });
+      }
+
+      /**
+       * Initializes the app on DOM ready.
+       */
+      function init() {
+        personalMemories = loadPersonalMemories();
+        updateStats();
+        renderTimeline();
+        renderMemories();
+        bindEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

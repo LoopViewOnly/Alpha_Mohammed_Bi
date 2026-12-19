@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madridista Arena — Complete Interactive Real Madrid Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rm-white: #f8fafc;
+      --rm-navy: #0c1830;
+      --rm-navy-deep: #060d1c;
+      --rm-gold: #d4af37;
+      --rm-gold-light: #f3d678;
+      --rm-purple: #5b2c6f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--rm-navy-deep);
+      color: var(--rm-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 25%, rgba(91, 44, 111, 0.24), transparent 48%),
+        linear-gradient(180deg, #071022 0%, #0b162d 55%, #060c18 100%);
+    }
+
+    .font-crest {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Subtle Bernabéu pitch stripes */
+    .stadium-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.075;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.35) 0px,
+        rgba(255, 255, 255, 0.35) 48px,
+        transparent 48px,
+        transparent 96px
+      );
+      z-index: 0;
+    }
+
+    /* 3D Memory Card Mechanics */
+    .card-scene {
+      perspective: 1000px;
+      aspect-ratio: 3 / 4;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      border-radius: 0.9rem;
+    }
+
+    .card-scene.is-flipped .card-inner,
+    .card-scene.is-matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.9rem;
+      overflow: hidden;
+    }
+
+    .card-back {
+      background: linear-gradient(145deg, #ffffff 0%, #eef2f7 60%, #e2e8f0 100%);
+      border: 2px solid rgba(212, 175, 55, 0.75);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 2px rgba(12, 24, 48, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-scene:not(.is-flipped):not(.is-matched):hover .card-back {
+      transform: translateY(-3px);
+      border-color: var(--rm-gold);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.48),
+        0 0 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, #13254a 0%, #0b152b 70%, #070e1d 100%);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem;
+    }
+
+    .card-scene.is-matched .card-front {
+      border-color: #f3d678;
+      background: linear-gradient(165deg, #183263 0%, #0e2042 75%, #09152c 100%);
+      box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.45),
+        inset 0 0 14px rgba(212, 175, 55, 0.2);
+      animation: matchPop 0.45s ease;
+    }
+
+    .card-scene.is-mismatch .card-inner {
+      animation: shakeCard 0.38s ease;
+    }
+
+    @keyframes matchPop {
+      0% { transform: rotateY(180deg) scale(1); }
+      45% { transform: rotateY(180deg) scale(1.06); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: rotateY(180deg) translateX(0); }
+      25% { transform: rotateY(180deg) translateX(-6px); }
+      75% { transform: rotateY(180deg) translateX(6px); }
+    }
+
+    .royal-btn {
+      background: linear-gradient(180deg, #e5c158 0%, #c69c25 100%);
+      color: #081122;
+      border: 1px solid #f7df8d;
+      box-shadow:
+        0 4px 0 #8a6910,
+        0 8px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .royal-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow:
+        0 5px 0 #8a6910,
+        0 10px 22px rgba(212, 175, 55, 0.28);
+    }
+
+    .royal-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #8a6910,
+        0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-panel {
+      background: rgba(13, 25, 51, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .nav-tab-active {
+      background: linear-gradient(135deg, #d4af37 0%, #b3891b 100%);
+      color: #071022;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .mode-pill-active {
+      background: linear-gradient(135deg, #d4af37 0%, #b3891b 100%);
+      color: #071022;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.38);
+    }
+
+    /* Football Pitch Pattern for Tactical XI */
+    .pitch-surface {
+      background-color: #124528;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 44px,
+          rgba(0, 0, 0, 0.08) 44px,
+          rgba(0, 0, 0, 0.08) 88px
+        );
+      border: 2px solid rgba(226, 232, 240, 0.32);
+    }
+
+    @media (max-width: 640px) {
+      .card-front {
+        padding: 0.35rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+  <div class="stadium-bg" aria-hidden="true"></div>
+<nav class="bg-[#0C1830] text-white border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+
+
+    <div class="flex items-center gap-2 sm:gap-4">
+      <a
+        href="index.html"
+        class="px-3.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition"
+      >
+        Home
+      </a>
+      <a
+        href="game.html"
+        class="px-3.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition"
+      >
+        Game
+      </a>
+      <a
+        href="memory.html"
+        class="px-3.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition"
+      >
+        Memory
+      </a>
+    </div>
+  </div>
+</nav>
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
+    <!-- Top Arena Header & Primary Arena Navigation -->
+    <header class="glass-panel rounded-2xl p-4 sm:p-5 mb-4 sm:mb-5">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+        <!-- Club Identity -->
+        <div class="flex items-center gap-3.5 text-center lg:text-left">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 p-0.5 shadow-lg shrink-0">
+            <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center border border-amber-200/50">
+              <img
+  src="https://thumb.wikimedia.org/wikipedia/sco/thumb/5/56/Real_Madrid_CF.svg/960px-Real_Madrid_CF.svg.png?utm_source=sco.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+  alt="Real Madrid CF crest"
+  class="w-9 h-9 object-contain"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+/>
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold">
+                ¡Hala Madrid y Nada Más!
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-900/70 text-purple-200 border border-purple-400/30 font-semibold">
+                2026/27 Season
+              </span>
+            </div>
+            <h1 class="font-crest text-xl sm:text-2xl md:text-3xl font-bold tracking-wide text-white leading-tight">
+              Madridista Arena
+            </h1>
+          </div>
+        </div>
+
+        <!-- Arena Sections Switcher & Audio Toggle -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <nav aria-label="Madridista Arena Zones" class="inline-flex flex-wrap justify-center rounded-xl bg-slate-950/85 p-1 border border-amber-400/20 gap-1">
+            <button type="button" data-arena-tab="memory" class="arena-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer nav-tab-active">
+              Memory Match
+            </button>
+            <button type="button" data-arena-tab="tactics" class="arena-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Tactical XI
+            </button>
+            <button type="button" data-arena-tab="trivia" class="arena-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Trivia &amp; Chants
+            </button>
+            <button type="button" data-arena-tab="squad" class="arena-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Squad &amp; Trophies
+            </button>
+          </nav>
+
+          <button
+            id="sound-toggle"
+            type="button"
+            aria-label="Toggle Sound Effects"
+            title="Toggle Sound Effects"
+            class="p-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-amber-400/25 text-amber-300 transition cursor-pointer"
+          >
+            <svg id="sound-on-icon" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-off-icon" class="w-4 h-4 sm:w-5 sm:h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Arena Matchday Ticker -->
+      <div class="mt-3.5 pt-3 border-t border-amber-400/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-300">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span><strong class="text-amber-300">Bernabéu Dispatch:</strong> 2026/27 Campaign • Coach: José Mourinho • President: Florentino Pérez</span>
+        </div>
+        <span class="text-amber-200/85 font-semibold">LaLiga Golden Star • 15x European Champions</span>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 1: CHAMARTÍN MEMORY MATCH GAME                                   -->
+    <!-- ===================================================================== -->
+    <section id="zone-memory" class="arena-zone flex-1 flex flex-col">
+      <!-- Difficulty Controls -->
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-center sm:text-left">
+          <h2 class="font-crest text-base sm:text-lg font-bold text-white">Chamartín Memory Match</h2>
+          <p class="text-xs text-slate-400">Pair royal crests, kits, and historic moments under floodlights.</p>
+        </div>
+        <div id="difficulty-group" class="inline-flex rounded-xl bg-slate-950/85 p-1 border border-amber-400/20" role="group" aria-label="Difficulty Mode">
+          <button type="button" data-mode="rookie" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+            Rookie (12)
+          </button>
+          <button type="button" data-mode="starter" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer mode-pill-active">
+            Starter XI (16)
+          </button>
+          <button type="button" data-mode="galactico" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+            Galáctico (20)
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div aria-label="Memory Game Statistics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 mb-4">
+        <div class="glass-panel rounded-xl px-3.5 py-2.5 sm:py-3 flex flex-col justify-between">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Time</span>
+          <span id="stat-time" class="text-lg sm:text-2xl font-extrabold text-white tabular-nums">00:00</span>
+        </div>
+
+        <div class="glass-panel rounded-xl px-3.5 py-2.5 sm:py-3 flex flex-col justify-between">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Moves</span>
+          <span id="stat-moves" class="text-lg sm:text-2xl font-extrabold text-amber-300 tabular-nums">0</span>
+        </div>
+
+        <div class="glass-panel rounded-xl px-3.5 py-2.5 sm:py-3 flex flex-col justify-between">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Pairs Found</span>
+          <span id="stat-pairs" class="text-lg sm:text-2xl font-extrabold text-emerald-300 tabular-nums">0 / 8</span>
+        </div>
+
+        <div class="glass-panel rounded-xl px-3.5 py-2.5 sm:py-3 flex flex-col justify-between">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Best Streak</span>
+          <span id="stat-streak" class="text-lg sm:text-2xl font-extrabold text-purple-300 tabular-nums">0x</span>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div id="status-banner" class="mb-3 sm:mb-4 px-4 py-2 rounded-xl bg-slate-900/80 border border-amber-400/20 text-center text-xs sm:text-sm text-amber-100/90 font-medium">
+        Flip two cards to match iconic Real Madrid symbols, kits, and glory moments.
+      </div>
+
+      <!-- Memory Card Board -->
+      <div class="flex-1 flex items-center justify-center">
+        <div id="game-board" class="w-full max-w-3xl grid grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-4" role="grid" aria-label="Memory Cards Grid"></div>
+      </div>
+
+      <!-- Memory Action Buttons -->
+      <div class="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button id="restart-btn" type="button" class="royal-btn px-6 py-2.5 sm:py-3 rounded-xl font-extrabold text-sm sm:text-base tracking-wide cursor-pointer">
+          New Kickoff
+        </button>
+        <button id="peek-btn" type="button" class="px-5 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base bg-slate-900/90 hover:bg-slate-800 text-amber-200 border border-amber-400/35 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          VAR Peek (1)
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 2: INTERACTIVE TACTICAL XI BOARD                                -->
+    <!-- ===================================================================== -->
+    <section id="zone-tactics" class="arena-zone hidden flex-1 flex-col gap-4">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div>
+          <h2 class="font-crest text-lg sm:text-xl font-bold text-white">Bernabéu Tactical Board</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Click any pitch slot to swap in a 2026/27 squad player and inspect team balance.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-formation="4-3-3" class="formation-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-950/90 border border-amber-400/30 text-amber-200 hover:bg-slate-900 cursor-pointer mode-pill-active">
+            4-3-3 Attack
+          </button>
+          <button type="button" data-formation="4-4-2" class="formation-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-950/90 border border-amber-400/30 text-amber-200 hover:bg-slate-900 cursor-pointer">
+            4-4-2 Diamond
+          </button>
+          <button id="reset-xi-btn" type="button" class="royal-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+            Default XI
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Pitch Canvas -->
+        <div class="lg:col-span-2 pitch-surface rounded-2xl p-4 sm:p-6 relative min-h-[450px] sm:min-h-[500px] flex flex-col justify-between shadow-2xl">
+          <!-- Pitch Markings SVG -->
+          <svg viewBox="0 0 600 400" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-35" aria-hidden="true">
+            <rect x="16" y="16" width="568" height="368" rx="6" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            <line x1="16" y1="200" x2="584" y2="200" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="300" cy="200" r="54" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="300" cy="200" r="3" fill="#FFFFFF"/>
+            <rect x="175" y="16" width="250" height="62" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="175" y="322" width="250" height="62" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+
+          <div id="pitch-slots" class="relative z-10 flex flex-col justify-between h-full gap-4 py-1">
+            <!-- Dynamically populated tactical rows -->
+          </div>
+        </div>
+
+        <!-- Bench & Slot Selector Inspector -->
+        <aside class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Active Slot</span>
+              <span id="selected-slot-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35">
+                ST / LW
+              </span>
+            </div>
+            <p id="tactics-feedback" class="text-xs sm:text-sm text-slate-200 bg-slate-950/70 rounded-xl p-3 border border-amber-400/15 mb-4">
+              Select a player node on the pitch, then tap any squad option below to assign them to that role.
+            </p>
+
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2.5">2026/27 Squad Options</h3>
+            <div id="bench-roster-list" class="space-y-2 max-h-[290px] overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-amber-400/15 grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-950/70 rounded-xl p-2">
+              <div class="text-[10px] uppercase text-slate-400">Attack</div>
+              <div id="rating-att" class="text-base font-extrabold text-amber-300">92</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2">
+              <div class="text-[10px] uppercase text-slate-400">Midfield</div>
+              <div id="rating-mid" class="text-base font-extrabold text-emerald-300">90</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2">
+              <div class="text-[10px] uppercase text-slate-400">Defense</div>
+              <div id="rating-def" class="text-base font-extrabold text-sky-300">89</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 3: MADRIDISTA TRIVIA & STADIUM CHANT DECK                      -->
+    <!-- ===================================================================== -->
+    <section id="zone-trivia" class="arena-zone hidden flex-1 flex-col gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Trivia Challenge Card -->
+        <div class="lg:col-span-2 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span id="trivia-progress" class="text-xs uppercase tracking-wider font-bold text-amber-300">
+                Question 1 of 6
+              </span>
+              <span id="trivia-score" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                Score: 0 pts
+              </span>
+            </div>
+
+            <h2 id="trivia-question" class="font-crest text-lg sm:text-2xl font-bold text-white mb-4 leading-snug">
+              Loading Madridista question...
+            </h2>
+
+            <div id="trivia-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <!-- Option buttons rendered via JS -->
+            </div>
+
+            <div id="trivia-explanation" class="hidden rounded-xl p-3.5 text-xs sm:text-sm bg-slate-950/80 border border-amber-400/25 text-slate-200"></div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-amber-400/15 flex items-center justify-between gap-3">
+            <button id="trivia-reset-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950/80 hover:bg-slate-900 text-slate-300 border border-slate-700 transition cursor-pointer">
+              Restart Quiz
+            </button>
+            <button id="trivia-next-btn" type="button" class="royal-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              Next Question
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Grada de Animación / Chants -->
+        <aside class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-purple-300 font-bold mb-1">Grada de Animación</p>
+            <h3 class="font-crest text-lg font-bold text-white mb-2">Bernabéu Chant Board</h3>
+            <p class="text-xs text-slate-300 mb-4">
+              Tap a signature Real Madrid anthem or chant to play a synthesized stadium fanfare and display lyrics.
+            </p>
+
+            <div class="space-y-2.5">
+              <button type="button" data-chant="hala" class="chant-btn w-full text-left p-3 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-amber-400/25 transition cursor-pointer">
+                <div class="font-bold text-sm text-amber-300">¡Hala Madrid y Nada Más!</div>
+                <div class="text-[11px] text-slate-400">Club Centennial Hymn • Fanfare</div>
+              </button>
+
+              <button type="button" data-chant="noventa" class="chant-btn w-full text-left p-3 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-amber-400/25 transition cursor-pointer">
+                <div class="font-bold text-sm text-emerald-300">90 Minuti en el Bernabéu</div>
+                <div class="text-[11px] text-slate-400">European Night Spirit • Pulse</div>
+              </button>
+
+              <button type="button" data-chant="campeones" class="chant-btn w-full text-left p-3 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-amber-400/25 transition cursor-pointer">
+                <div class="font-bold text-sm text-purple-300">Así, Así Gana el Madrid</div>
+                <div class="text-[11px] text-slate-400">Chamartín Rhythm • Brass Chord</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="chant-box" class="mt-4 p-3.5 rounded-xl bg-gradient-to-br from-purple-950/60 to-slate-950 border border-purple-400/30 text-xs sm:text-sm text-amber-100 leading-relaxed">
+            "De las estrellas que brillan en el cielo, la más bonita es la que lleva tu nombre..." — Tap a chant above to ignite the stands!
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 4: 2026/27 SQUAD DIRECTORY & EUROPEAN GLORY CABINET            -->
+    <!-- ===================================================================== -->
+    <section id="zone-squad" class="arena-zone hidden flex-1 flex-col gap-4">
+      <!-- Trophy Cabinet -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h2 class="font-crest text-lg sm:text-xl font-bold text-white">Sala de Trofeos &amp; 2026/27 Squad</h2>
+            <p class="text-xs sm:text-sm text-slate-300">Filter the first-team squad by position and inspect club honors.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 font-bold">15 European Cups</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white border border-white/20 font-bold">36 LaLiga Titles</span>
+          </div>
+        </div>
+
+        <!-- Position Filter Buttons -->
+        <div id="squad-filters" class="flex flex-wrap gap-2 mb-4">
+          <button type="button" data-pos="ALL" class="pos-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/85 border border-amber-400/25 text-slate-200 cursor-pointer mode-pill-active">
+            All Squad
+          </button>
+          <button type="button" data-pos="GK" class="pos-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/85 border border-amber-400/25 text-slate-200 cursor-pointer">
+            Goalkeepers
+          </button>
+          <button type="button" data-pos="DF" class="pos-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/85 border border-amber-400/25 text-slate-200 cursor-pointer">
+            Defenders
+          </button>
+          <button type="button" data-pos="MF" class="pos-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/85 border border-amber-400/25 text-slate-200 cursor-pointer">
+            Midfielders
+          </button>
+          <button type="button" data-pos="FW" class="pos-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/85 border border-amber-400/25 text-slate-200 cursor-pointer">
+            Forwards
+          </button>
+        </div>
+
+        <div id="squad-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+          <!-- Player cards populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Arena Footer -->
+    <footer class="mt-6 pt-4 border-t border-amber-400/15 text-center text-xs text-slate-400">
+      Madridista Arena • Interactive Fan Hub &amp; Chamartín Memory Match • Built for Los Blancos Supporters
+    </footer>
+  </div>
+
+  <!-- Victory Modal Overlay (Memory Game) -->
+  <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-panel max-w-md w-full rounded-2xl p-6 sm:p-7 text-center border border-amber-400/50 relative overflow-hidden">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-amber-400/15 border border-amber-300/40 flex items-center justify-center">
+        <svg viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
+          <path d="M20 12 H44 V24 C44 31 38.5 36 32 36 C25.5 36 20 31 20 24 Z" fill="#F3D678" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M20 15 H13 C13 23 17 27 21 27" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+          <path d="M44 15 H51 C51 23 47 27 43 27" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+          <rect x="28" y="36" width="8" height="8" fill="#D4AF37"/>
+          <rect x="22" y="44" width="20" height="6" rx="2" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-bold mb-1">Campeones de Europa</p>
+      <h2 id="victory-title" class="font-crest text-2xl sm:text-3xl font-bold text-white mb-2">
+        ¡Hala Madrid!
+      </h2>
+      <p id="victory-subtitle" class="text-sm text-slate-300 mb-5">
+        You matched every pair under the Chamartín floodlights!
+      </p>
+
+      <div class="grid grid-cols-3 gap-2.5 bg-slate-950/75 rounded-xl p-3.5 mb-4 border border-amber-400/20">
+        <div>
+          <div class="text-[11px] uppercase text-slate-400">Time</div>
+          <div id="final-time" class="text-base sm:text-lg font-extrabold text-white tabular-nums">00:00</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase text-slate-400">Moves</div>
+          <div id="final-moves" class="text-base sm:text-lg font-extrabold text-amber-300 tabular-nums">0</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase text-slate-400">Best Mode</div>
+          <div id="final-best" class="text-base sm:text-lg font-extrabold text-emerald-300 tabular-nums">—</div>
+        </div>
+      </div>
+
+      <p id="new-record-badge" class="hidden text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">
+        ★ New Personal Best for This Mode! ★
+      </p>
+
+      <button id="play-again-btn" type="button" class="royal-btn w-full py-3 rounded-xl font-extrabold text-base tracking-wide cursor-pointer">
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Madridista Arena — Complete Interactive Real Madrid Web Hub
+     * Modules:
+     * 1. Synthesized Web Audio SoundEngine
+     * 2. Chamartín Memory Match Game (3 modes, VAR Peek, streak & localStorage records)
+     * 3. Bernabéu Tactical XI Board (formation switcher & player slot assignment)
+     * 4. Madridista Trivia & Stadium Chant Board
+     * 5. 2026/27 Squad & Trophy Hub (position filtering)
+     */
+
+    // =========================================================================
+    // 1. SYNTHESIZED AUDIO ENGINE
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      playTone(freq, endFreq, duration, type = 'sine', gainPeak = 0.12, delay = 0) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          }
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          // Safe no-op if audio blocked
+        }
+      }
+
+      flip() {
+        this.playTone(340, 520, 0.09, 'triangle', 0.1);
+      }
+
+      match() {
+        this.playTone(523.25, null, 0.12, 'triangle', 0.12, 0);
+        this.playTone(659.25, null, 0.14, 'triangle', 0.12, 0.08);
+        this.playTone(783.99, null, 0.22, 'sine', 0.14, 0.16);
+      }
+
+      mismatch() {
+        this.playTone(230, 165, 0.18, 'sawtooth', 0.07, 0);
+      }
+
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, null, 0.22, 'triangle', 0.14, idx * 0.11);
+        });
+      }
+
+      chantFanfare(variant = 'hala') {
+        if (variant === 'hala') {
+          this.playTone(440, null, 0.16, 'triangle', 0.13, 0);
+          this.playTone(554.37, null, 0.16, 'triangle', 0.13, 0.14);
+          this.playTone(659.25, null, 0.28, 'triangle', 0.14, 0.28);
+        } else if (variant === 'noventa') {
+          this.playTone(392, null, 0.15, 'sawtooth', 0.08, 0);
+          this.playTone(523.25, null, 0.15, 'sawtooth', 0.08, 0.15);
+          this.playTone(587.33, null, 0.3, 'triangle', 0.13, 0.3);
+        } else {
+          this.playTone(329.63, null, 0.18, 'triangle', 0.12, 0);
+          this.playTone(493.88, null, 0.18, 'triangle', 0.12, 0.16);
+          this.playTone(659.25, null, 0.32, 'sine', 0.14, 0.32);
+        }
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // =========================================================================
+    // 2. ARENA TAB SWITCHING
+    // =========================================================================
+    const arenaTabs = document.querySelectorAll('.arena-tab');
+    const arenaZones = document.querySelectorAll('.arena-zone');
+
+    function switchArenaZone(zoneKey) {
+      arenaTabs.forEach((tab) => {
+        const active = tab.dataset.arenaTab === zoneKey;
+        tab.classList.toggle('nav-tab-active', active);
+        tab.classList.toggle('text-slate-300', !active);
+      });
+
+      arenaZones.forEach((zone) => {
+        const matches = zone.id === `zone-${zoneKey}`;
+        zone.classList.toggle('hidden', !matches);
+        zone.classList.toggle('flex', matches);
+      });
+      sound.flip();
+    }
+
+    arenaTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.arenaTab) {
+          switchArenaZone(tab.dataset.arenaTab);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 3. CHAMARTÍN MEMORY MATCH GAME
+    // =========================================================================
+    const CARD_THEMES = [
+      {
+        id: 'crest',
+        title: 'Royal Crest',
+        tag: '1902',
+        accent: '#F3D678',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <path d="M18 16 L22 9 L28 14 L32 7 L36 14 L42 9 L46 16 Z" fill="#F3D678" stroke="#D4AF37" stroke-width="1.3"/>
+          <path d="M16 19 H48 V34 C48 45 32 54 32 54 C32 54 16 45 16 34 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2.5"/>
+          <path d="M18 22 L46 41 L42 46 L16 29 Z" fill="#6D358A"/>
+          <text x="32" y="38" text-anchor="middle" fill="#0C1830" font-family="Cinzel, serif" font-weight="800" font-size="13">RM</text>
+        </svg>`
+      },
+      {
+        id: 'home-kit',
+        title: 'Primera Equipación',
+        tag: 'BLANCO',
+        accent: '#E2E8F0',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <path d="M22 12 L32 18 L42 12 L54 18 L50 30 L43 27 V52 H21 V27 L14 30 L10 18 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M27 15 L32 21 L37 15" fill="none" stroke="#D4AF37" stroke-width="2.2"/>
+          <circle cx="38" cy="27" r="3" fill="#D4AF37"/>
+          <line x1="25" y1="22" x2="25" y2="51" stroke="#E2E8F0" stroke-width="1.5"/>
+          <line x1="39" y1="22" x2="39" y2="51" stroke="#E2E8F0" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 'champions-cup',
+        title: 'La Orejona',
+        tag: '15 UCL',
+        accent: '#FBBF24',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <path d="M21 11 H43 V24 C43 31 38 36 32 36 C26 36 21 31 21 24 Z" fill="#F3D678" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M21 14 H13 C13 23 17 27 21 27" fill="none" stroke="#F3D678" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M43 14 H51 C51 23 47 27 43 27" fill="none" stroke="#F3D678" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="28.5" y="36" width="7" height="8" fill="#D4AF37"/>
+          <rect x="22" y="44" width="20" height="4" rx="1.5" fill="#F8FAFC"/>
+          <rect x="19" y="48" width="26" height="5" rx="2" fill="#D4AF37"/>
+        </svg>`
+      },
+      {
+        id: 'bernabeu',
+        title: 'El Bernabéu',
+        tag: 'MADRID',
+        accent: '#60A5FA',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <ellipse cx="32" cy="34" rx="22" ry="14" fill="#1E293B" stroke="#F3D678" stroke-width="2.2"/>
+          <ellipse cx="32" cy="34" rx="15" ry="9" fill="#15803D" stroke="#86EFAC" stroke-width="1.2"/>
+          <line x1="32" y1="25" x2="32" y2="43" stroke="#DCFCE7" stroke-width="1.2"/>
+          <circle cx="32" cy="34" r="4" fill="none" stroke="#DCFCE7" stroke-width="1.2"/>
+          <path d="M12 26 Q32 13 52 26" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'golden-boot',
+        title: 'Gol en el 93\'',
+        tag: 'EPIC',
+        accent: '#34D399',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <circle cx="32" cy="32" r="18" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2.2"/>
+          <polygon points="32,22 39,27 36,36 28,36 25,27" fill="#0F172A"/>
+          <line x1="32" y1="14" x2="32" y2="22" stroke="#0F172A" stroke-width="2"/>
+          <line x1="32" y1="36" x2="32" y2="50" stroke="#0F172A" stroke-width="2"/>
+          <line x1="15" y1="27" x2="25" y2="27" stroke="#0F172A" stroke-width="2"/>
+          <line x1="39" y1="27" x2="49" y2="27" stroke="#0F172A" stroke-width="2"/>
+          <path d="M48 11 L50 15 L54 17 L50 19 L48 23 L46 19 L42 17 L46 15 Z" fill="#F3D678"/>
+        </svg>`
+      },
+      {
+        id: 'madrid-purple',
+        title: 'Morado Real',
+        tag: 'LEGADO',
+        accent: '#C084FC',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <polygon points="32,10 38,24 53,25 41,35 45,50 32,42 19,50 23,35 11,25 26,24" fill="#7E22CE" stroke="#F3D678" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="31" r="5" fill="#F3D678"/>
+        </svg>`
+      },
+      {
+        id: 'captains-band',
+        title: 'El Brazalete',
+        tag: 'CAPITÁN',
+        accent: '#FACC15',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <rect x="14" y="20" width="36" height="24" rx="5" fill="#FBBF24" stroke="#FEF08A" stroke-width="2"/>
+          <rect x="14" y="20" width="8" height="24" rx="2" fill="#D97706"/>
+          <rect x="42" y="20" width="8" height="24" rx="2" fill="#D97706"/>
+          <text x="32" y="36" text-anchor="middle" fill="#0F172A" font-weight="900" font-size="13" letter-spacing="1">C</text>
+        </svg>`
+      },
+      {
+        id: 'ballon-dor',
+        title: 'Balón de Oro',
+        tag: 'GALA',
+        accent: '#FDE047',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <circle cx="32" cy="26" r="15" fill="url(#goldBall)" stroke="#FEF9C3" stroke-width="1.8"/>
+          <defs>
+            <radialGradient id="goldBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="55%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#855E08"/>
+            </radialGradient>
+          </defs>
+          <path d="M24 41 L40 41 L44 51 H20 Z" fill="#D4AF37" stroke="#FEF08A" stroke-width="1.5"/>
+          <polygon points="32,20 36,24 34,29 30,29 28,24" fill="#78350F" opacity="0.55"/>
+        </svg>`
+      },
+      {
+        id: 'penalty-spot',
+        title: 'Tanda Final',
+        tag: 'NERVIOS',
+        accent: '#38BDF8',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <rect x="12" y="16" width="40" height="24" rx="2" fill="none" stroke="#F8FAFC" stroke-width="2.5"/>
+          <line x1="12" y1="24" x2="52" y2="24" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="12" y1="32" x2="52" y2="32" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="22" y1="16" x2="22" y2="40" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="32" y1="16" x2="32" y2="40" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="42" y1="16" x2="42" y2="40" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="32" cy="49" r="5" fill="#FFFFFF" stroke="#F3D678" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: 'scudetto-star',
+        title: 'Estrella Real',
+        tag: 'CAMPEÓN',
+        accent: '#F59E0B',
+        svg: `<svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-14 sm:h-14">
+          <circle cx="32" cy="32" r="20" fill="#1E1B4B" stroke="#F3D678" stroke-width="2.2"/>
+          <path d="M32 16 L36 27 L48 27 L38 34 L42 45 L32 38 L22 45 L26 34 L16 27 L28 27 Z" fill="#F3D678"/>
+        </svg>`
+      }
+    ];
+
+    const MODES = {
+      rookie: { label: 'Rookie', pairs: 6, colsClass: 'grid-cols-3 sm:grid-cols-4' },
+      starter: { label: 'Starter XI', pairs: 8, colsClass: 'grid-cols-4' },
+      galactico: { label: 'Galáctico', pairs: 10, colsClass: 'grid-cols-4 sm:grid-cols-5' }
+    };
+
+    const memoryState = {
+      mode: 'starter',
+      deck: [],
+      flippedIndices: [],
+      matchedIds: new Set(),
+      moves: 0,
+      streak: 0,
+      bestStreak: 0,
+      seconds: 0,
+      timerId: null,
+      started: false,
+      locked: false,
+      peeksLeft: 1
+    };
+
+    const boardEl = document.getElementById('game-board');
+    const timeEl = document.getElementById('stat-time');
+    const movesEl = document.getElementById('stat-moves');
+    const pairsEl = document.getElementById('stat-pairs');
+    const streakEl = document.getElementById('stat-streak');
+    const statusBannerEl = document.getElementById('status-banner');
+    const restartBtn = document.getElementById('restart-btn');
+    const peekBtn = document.getElementById('peek-btn');
+    const soundToggleBtn = document.getElementById('sound-toggle');
+    const soundOnIcon = document.getElementById('sound-on-icon');
+    const soundOffIcon = document.getElementById('sound-off-icon');
+    const modeButtons = document.querySelectorAll('.mode-btn');
+
+    const victoryModal = document.getElementById('victory-modal');
+    const finalTimeEl = document.getElementById('final-time');
+    const finalMovesEl = document.getElementById('final-moves');
+    const finalBestEl = document.getElementById('final-best');
+    const newRecordBadge = document.getElementById('new-record-badge');
+    const playAgainBtn = document.getElementById('play-again-btn');
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function setBanner(message, tone = 'default') {
+      statusBannerEl.textContent = message;
+      statusBannerEl.className = 'mb-3 sm:mb-4 px-4 py-2 rounded-xl border text-center text-xs sm:text-sm font-medium transition-colors';
+      if (tone === 'match') {
+        statusBannerEl.classList.add('bg-emerald-950/70', 'border-emerald-400/40', 'text-emerald-200');
+      } else if (tone === 'miss') {
+        statusBannerEl.classList.add('bg-rose-950/60', 'border-rose-400/35', 'text-rose-200');
+      } else if (tone === 'peek') {
+        statusBannerEl.classList.add('bg-amber-950/70', 'border-amber-400/50', 'text-amber-200');
+      } else {
+        statusBannerEl.classList.add('bg-slate-900/80', 'border-amber-400/20', 'text-amber-100/90');
+      }
+    }
+
+    function startTimer() {
+      if (memoryState.timerId !== null) return;
+      memoryState.timerId = window.setInterval(() => {
+        memoryState.seconds += 1;
+        timeEl.textContent = formatTime(memoryState.seconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (memoryState.timerId !== null) {
+        clearInterval(memoryState.timerId);
+        memoryState.timerId = null;
+      }
+    }
+
+    function getBestRecordKey(mode) {
+      return `rm_arena_best_${mode}`;
+    }
+
+    function loadBestRecord(mode) {
+      try {
+        const raw = localStorage.getItem(getBestRecordKey(mode));
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveBestRecord(mode, moves, seconds) {
+      try {
+        const current = loadBestRecord(mode);
+        const isBetter =
+          !current ||
+          moves < current.moves ||
+          (moves === current.moves && seconds < current.seconds);
+
+        if (isBetter) {
+          const updated = { moves, seconds };
+          localStorage.setItem(getBestRecordKey(mode), JSON.stringify(updated));
+          return { record: updated, isNew: true };
+        }
+        return { record: current, isNew: false };
+      } catch {
+        return { record: { moves, seconds }, isNew: false };
+      }
+    }
+
+    function updateStatsUI() {
+      const totalPairs = MODES[memoryState.mode].pairs;
+      timeEl.textContent = formatTime(memoryState.seconds);
+      movesEl.textContent = String(memoryState.moves);
+      pairsEl.textContent = `${memoryState.matchedIds.size} / ${totalPairs}`;
+      streakEl.textContent = `${memoryState.bestStreak}x`;
+      peekBtn.textContent = `VAR Peek (${memoryState.peeksLeft})`;
+      peekBtn.disabled =
+        memoryState.peeksLeft <= 0 ||
+        memoryState.locked ||
+        memoryState.matchedIds.size === totalPairs;
+    }
+
+    function createCardElement(card, index) {
+      const scene = document.createElement('div');
+      scene.className = 'card-scene';
+      scene.dataset.index = String(index);
+      scene.setAttribute('role', 'button');
+      scene.setAttribute('tabindex', '0');
+      scene.setAttribute('aria-label', `Card ${index + 1}, face down`);
+
+      scene.innerHTML = `
+        <div class="card-inner">
+          <div class="card-face card-back">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-900 flex items-center justify-center border border-amber-500/70 shadow-inner">
+              <span class="font-crest text-xs sm:text-sm font-extrabold text-amber-300">RM</span>
+            </div>
+            <span class="mt-1.5 text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-slate-500 uppercase">Madrid</span>
+          </div>
+
+          <div class="card-face card-front">
+            <div class="w-full flex items-center justify-between px-0.5">
+              <span class="text-[9px] sm:text-[10px] font-extrabold tracking-wider px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                ${card.tag}
+              </span>
+              <span class="w-2 h-2 rounded-full" style="background-color: ${card.accent}"></span>
+            </div>
+
+            <div class="my-auto flex items-center justify-center">
+              ${card.svg}
+            </div>
+
+            <div class="w-full text-center pb-0.5">
+              <p class="text-[10px] sm:text-xs font-bold text-white leading-tight truncate">
+                ${card.title}
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const handleSelect = () => onCardClick(index);
+      scene.addEventListener('click', handleSelect);
+      scene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleSelect();
+        }
+      });
+
+      return scene;
+    }
+
+    function initMemoryGame(newMode = memoryState.mode) {
+      stopTimer();
+      victoryModal.classList.add('hidden');
+      victoryModal.classList.remove('flex');
+
+      memoryState.mode = newMode;
+      const modeConfig = MODES[memoryState.mode];
+
+      const chosenThemes = shuffleArray(CARD_THEMES).slice(0, modeConfig.pairs);
+      const pairedCards = shuffleArray([...chosenThemes, ...chosenThemes]).map((item, idx) => ({
+        ...item,
+        uid: `${item.id}-${idx}`
+      }));
+
+      memoryState.deck = pairedCards;
+      memoryState.flippedIndices = [];
+      memoryState.matchedIds = new Set();
+      memoryState.moves = 0;
+      memoryState.streak = 0;
+      memoryState.bestStreak = 0;
+      memoryState.seconds = 0;
+      memoryState.started = false;
+      memoryState.locked = false;
+      memoryState.peeksLeft = 1;
+
+      modeButtons.forEach((btn) => {
+        const isActive = btn.dataset.mode === memoryState.mode;
+        btn.classList.toggle('mode-pill-active', isActive);
+        btn.classList.toggle('text-slate-300', !isActive);
+      });
+
+      boardEl.className = `w-full max-w-3xl grid ${modeConfig.colsClass} gap-2.5 sm:gap-3.5 md:gap-4`;
+      boardEl.innerHTML = '';
+
+      pairedCards.forEach((card, index) => {
+        boardEl.appendChild(createCardElement(card, index));
+      });
+
+      updateStatsUI();
+      setBanner(`Mode: ${modeConfig.label} (${modeConfig.pairs} pairs). Flip a card to start the clock!`);
+    }
+
+    function getCardEl(index) {
+      return boardEl.querySelector(`.card-scene[data-index="${index}"]`);
+    }
+
+    function onCardClick(index) {
+      if (memoryState.locked) return;
+      const card = memoryState.deck[index];
+      const cardEl = getCardEl(index);
+      if (!card || !cardEl) return;
+
+      if (memoryState.matchedIds.has(card.id) || memoryState.flippedIndices.includes(index)) {
+        return;
+      }
+
+      if (!memoryState.started) {
+        memoryState.started = true;
+        startTimer();
+      }
+
+      sound.flip();
+      cardEl.classList.add('is-flipped');
+      cardEl.setAttribute('aria-label', `${card.title}, revealed`);
+      memoryState.flippedIndices.push(index);
+
+      if (memoryState.flippedIndices.length === 2) {
+        evaluatePair();
+      }
+    }
+
+    function evaluatePair() {
+      memoryState.locked = true;
+      memoryState.moves += 1;
+
+      const [firstIdx, secondIdx] = memoryState.flippedIndices;
+      const firstCard = memoryState.deck[firstIdx];
+      const secondCard = memoryState.deck[secondIdx];
+      const firstEl = getCardEl(firstIdx);
+      const secondEl = getCardEl(secondIdx);
+
+      if (firstCard.id === secondCard.id) {
+        memoryState.matchedIds.add(firstCard.id);
+        memoryState.streak += 1;
+        memoryState.bestStreak = Math.max(memoryState.bestStreak, memoryState.streak);
+        memoryState.flippedIndices = [];
+        memoryState.locked = false;
+
+        firstEl?.classList.add('is-matched');
+        secondEl?.classList.add('is-matched');
+        firstEl?.setAttribute('aria-label', `${firstCard.title}, matched`);
+        secondEl?.setAttribute('aria-label', `${secondCard.title}, matched`);
+
+        sound.match();
+        updateStatsUI();
+
+        if (memoryState.matchedIds.size === MODES[memoryState.mode].pairs) {
+          handleVictory();
+        } else {
+          setBanner(
+            memoryState.streak >= 2
+              ? `¡Golazo! ${memoryState.streak}x streak — ${firstCard.title} matched!`
+              : `Matched ${firstCard.title}! Keep pushing forward.`,
+            'match'
+          );
+        }
+      } else {
+        memoryState.streak = 0;
+        updateStatsUI();
+        sound.mismatch();
+        setBanner(`Not a match — ${firstCard.title} & ${secondCard.title}.`, 'miss');
+
+        window.setTimeout(() => {
+          firstEl?.classList.add('is-mismatch');
+          secondEl?.classList.add('is-mismatch');
+        }, 120);
+
+        window.setTimeout(() => {
+          firstEl?.classList.remove('is-flipped', 'is-mismatch');
+          secondEl?.classList.remove('is-flipped', 'is-mismatch');
+          firstEl?.setAttribute('aria-label', `Card ${firstIdx + 1}, face down`);
+          secondEl?.setAttribute('aria-label', `Card ${secondIdx + 1}, face down`);
+          memoryState.flippedIndices = [];
+          memoryState.locked = false;
+          updateStatsUI();
+        }, 760);
+      }
+    }
+
+    function triggerVarPeek() {
+      if (memoryState.peeksLeft <= 0 || memoryState.locked) return;
+      memoryState.peeksLeft -= 1;
+      memoryState.locked = true;
+      updateStatsUI();
+      sound.flip();
+      setBanner('VAR Review active! Memorize the positions...', 'peek');
+
+      if (!memoryState.started) {
+        memoryState.started = true;
+        startTimer();
+      }
+
+      const previouslyOpen = [...memoryState.flippedIndices];
+      memoryState.flippedIndices = [];
+
+      const unrevealedEls = [];
+      memoryState.deck.forEach((card, idx) => {
+        const el = getCardEl(idx);
+        if (el && !memoryState.matchedIds.has(card.id) && !el.classList.contains('is-flipped')) {
+          el.classList.add('is-flipped');
+          unrevealedEls.push(el);
+        }
+      });
+
+      window.setTimeout(() => {
+        unrevealedEls.forEach((el) => el.classList.remove('is-flipped'));
+        previouslyOpen.forEach((idx) => {
+          const el = getCardEl(idx);
+          el?.classList.remove('is-flipped');
+        });
+        memoryState.locked = false;
+        updateStatsUI();
+        setBanner('VAR complete — back to the action!', 'default');
+      }, 1250);
+    }
+
+    function handleVictory() {
+      stopTimer();
+      sound.victory();
+
+      const { record, isNew } = saveBestRecord(memoryState.mode, memoryState.moves, memoryState.seconds);
+      finalTimeEl.textContent = formatTime(memoryState.seconds);
+      finalMovesEl.textContent = String(memoryState.moves);
+      finalBestEl.textContent = record ? `${record.moves}m / ${formatTime(record.seconds)}` : '—';
+      newRecordBadge.classList.toggle('hidden', !isNew);
+
+      setBanner('¡Campeones! Every Real Madrid pair matched!', 'match');
+
+      window.setTimeout(() => {
+        victoryModal.classList.remove('hidden');
+        victoryModal.classList.add('flex');
+      }, 420);
+    }
+
+    restartBtn.addEventListener('click', () => initMemoryGame(memoryState.mode));
+    playAgainBtn.addEventListener('click', () => initMemoryGame(memoryState.mode));
+    peekBtn.addEventListener('click', triggerVarPeek);
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.mode;
+        if (nextMode && MODES[nextMode]) {
+          initMemoryGame(nextMode);
+        }
+      });
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      sound.enabled = !sound.enabled;
+      soundOnIcon.classList.toggle('hidden', !sound.enabled);
+      soundOffIcon.classList.toggle('hidden', sound.enabled);
+      if (sound.enabled) {
+        sound.flip();
+      }
+    });
+
+    // =========================================================================
+    // 4. SQUAD DATA & TACTICAL XI BOARD
+    // =========================================================================
+    const SQUAD_26_27 = [
+      { num: 1, name: 'Courtois', full: 'Thibaut Courtois', pos: 'GK', nation: 'BEL', rating: 91 },
+      { num: 13, name: 'Lunin', full: 'Andriy Lunin', pos: 'GK', nation: 'UKR', rating: 85 },
+      { num: 12, name: 'Trent', full: 'Trent Alexander-Arnold', pos: 'DF', nation: 'ENG', rating: 89 },
+      { num: 3, name: 'É. Militão', full: 'Éder Militão', pos: 'DF', nation: 'BRA', rating: 88 },
+      { num: 22, name: 'Rüdiger', full: 'Antonio Rüdiger', pos: 'DF', nation: 'GER', rating: 89 },
+      { num: 4, name: 'Huijsen', full: 'Dean Huijsen', pos: 'DF', nation: 'ESP', rating: 86 },
+      { num: 16, name: 'Konaté', full: 'Ibrahima Konaté', pos: 'DF', nation: 'FRA', rating: 88 },
+      { num: 17, name: 'Cucurella', full: 'Marc Cucurella', pos: 'DF', nation: 'ESP', rating: 86 },
+      { num: 24, name: 'Dumfries', full: 'Denzel Dumfries', pos: 'DF', nation: 'NED', rating: 85 },
+      { num: 2, name: 'Asencio', full: 'Raúl Asencio', pos: 'DF', nation: 'ESP', rating: 84 },
+      { num: 18, name: 'Á. Carreras', full: 'Álvaro Carreras', pos: 'DF', nation: 'ESP', rating: 84 },
+      { num: 23, name: 'F. Mendy', full: 'Ferland Mendy', pos: 'DF', nation: 'FRA', rating: 84 },
+      { num: 8, name: 'Valverde (C)', full: 'Federico Valverde', pos: 'MF', nation: 'URU', rating: 91 },
+      { num: 5, name: 'Bellingham', full: 'Jude Bellingham', pos: 'MF', nation: 'ENG', rating: 92 },
+      { num: 14, name: 'Tchouaméni', full: 'Aurélien Tchouaméni', pos: 'MF', nation: 'FRA', rating: 88 },
+      { num: 6, name: 'Camavinga', full: 'Eduardo Camavinga', pos: 'MF', nation: 'FRA', rating: 88 },
+      { num: 15, name: 'Arda Güler', full: 'Arda Güler', pos: 'MF', nation: 'TUR', rating: 87 },
+      { num: 20, name: 'Bernardo', full: 'Bernardo Silva', pos: 'MF', nation: 'POR', rating: 89 },
+      { num: 7, name: 'Vini Jr. (VC)', full: 'Vinícius Júnior', pos: 'FW', nation: 'BRA', rating: 92 },
+      { num: 10, name: 'Mbappé', full: 'Kylian Mbappé', pos: 'FW', nation: 'FRA', rating: 94 },
+      { num: 11, name: 'Rodrygo', full: 'Rodrygo', pos: 'FW', nation: 'BRA', rating: 89 },
+      { num: 9, name: 'Endrick', full: 'Endrick', pos: 'FW', nation: 'BRA', rating: 86 },
+      { num: 21, name: 'Brahim', full: 'Brahim Díaz', pos: 'FW', nation: 'MAR', rating: 86 },
+      { num: 25, name: 'Diomande', full: 'Yan Diomande', pos: 'FW', nation: 'CIV', rating: 83 }
+    ];
+
+    const FORMATIONS = {
+      '4-3-3': [
+        [
+          { slotId: 'LW', label: 'LW', playerNum: 7 },
+          { slotId: 'ST', label: 'ST', playerNum: 10 },
+          { slotId: 'RW', label: 'RW', playerNum: 11 }
+        ],
+        [
+          { slotId: 'LCM', label: 'CM', playerNum: 5 },
+          { slotId: 'CDM', label: 'CDM', playerNum: 14 },
+          { slotId: 'RCM', label: 'CM', playerNum: 8 }
+        ],
+        [
+          { slotId: 'LB', label: 'LB', playerNum: 17 },
+          { slotId: 'LCB', label: 'CB', playerNum: 22 },
+          { slotId: 'RCB', label: 'CB', playerNum: 3 },
+          { slotId: 'RB', label: 'RB', playerNum: 12 }
+        ],
+        [
+          { slotId: 'GK', label: 'GK', playerNum: 1 }
+        ]
+      ],
+      '4-4-2': [
+        [
+          { slotId: 'LS', label: 'ST', playerNum: 7 },
+          { slotId: 'RS', label: 'ST', playerNum: 10 }
+        ],
+        [
+          { slotId: 'LM', label: 'LM', playerNum: 20 },
+          { slotId: 'CAM', label: 'CAM', playerNum: 5 },
+          { slotId: 'CDM', label: 'CDM', playerNum: 14 },
+          { slotId: 'RM', label: 'RM', playerNum: 8 }
+        ],
+        [
+          { slotId: 'LB', label: 'LB', playerNum: 17 },
+          { slotId: 'LCB', label: 'CB', playerNum: 22 },
+          { slotId: 'RCB', label: 'CB', playerNum: 16 },
+          { slotId: 'RB', label: 'RB', playerNum: 12 }
+        ],
+        [
+          { slotId: 'GK', label: 'GK', playerNum: 1 }
+        ]
+      ]
+    };
+
+    const tacticsState = {
+      formation: '4-3-3',
+      assignments: {},
+      selectedSlotId: 'ST'
+    };
+
+    const pitchSlotsEl = document.getElementById('pitch-slots');
+    const benchRosterEl = document.getElementById('bench-roster-list');
+    const selectedSlotBadgeEl = document.getElementById('selected-slot-badge');
+    const tacticsFeedbackEl = document.getElementById('tactics-feedback');
+    const ratingAttEl = document.getElementById('rating-att');
+    const ratingMidEl = document.getElementById('rating-mid');
+    const ratingDefEl = document.getElementById('rating-def');
+    const resetXiBtn = document.getElementById('reset-xi-btn');
+    const formationButtons = document.querySelectorAll('.formation-btn');
+
+    function getPlayerByNum(num) {
+      return SQUAD_26_27.find((p) => p.num === num) || SQUAD_26_27[0];
+    }
+
+    function loadFormation(formationKey) {
+      tacticsState.formation = formationKey;
+      const rows = FORMATIONS[formationKey];
+      tacticsState.assignments = {};
+      rows.flat().forEach((slot) => {
+        tacticsState.assignments[slot.slotId] = slot.playerNum;
+      });
+      tacticsState.selectedSlotId = rows[0][0].slotId;
+
+      formationButtons.forEach((btn) => {
+        const active = btn.dataset.formation === formationKey;
+        btn.classList.toggle('mode-pill-active', active);
+      });
+
+      renderTacticalBoard();
+    }
+
+    function updateLineRatings() {
+      const rows = FORMATIONS[tacticsState.formation];
+      const avg = (slotList) => {
+        const vals = slotList.map((s) => getPlayerByNum(tacticsState.assignments[s.slotId]).rating);
+        return Math.round(vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length));
+      };
+
+      ratingAttEl.textContent = String(avg(rows[0]));
+      ratingMidEl.textContent = String(avg(rows[1]));
+      ratingDefEl.textContent = String([...rows[2], ...rows[3]].reduce((acc, s) => acc + getPlayerByNum(tacticsState.assignments[s.slotId]).rating, 0) / (rows[2].length + rows[3].length) | 0);
+    }
+
+    function renderTacticalBoard() {
+      const rows = FORMATIONS[tacticsState.formation];
+      pitchSlotsEl.innerHTML = '';
+
+      rows.forEach((rowSlots) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'flex items-center justify-around gap-2 flex-wrap';
+
+        rowSlots.forEach((slot) => {
+          const player = getPlayerByNum(tacticsState.assignments[slot.slotId]);
+          const isSelected = tacticsState.selectedSlotId === slot.slotId;
+
+          const nodeBtn = document.createElement('button');
+          nodeBtn.type = 'button';
+          nodeBtn.className = `group flex flex-col items-center cursor-pointer transition transform ${
+            isSelected ? 'scale-105' : 'hover:scale-105'
+          }`;
+
+          nodeBtn.innerHTML = `
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-extrabold text-xs sm:text-sm border-2 shadow-lg transition ${
+              isSelected
+                ? 'bg-amber-400 text-slate-950 border-white ring-4 ring-amber-300/40'
+                : 'bg-slate-950/90 text-white border-amber-400/80 group-hover:border-amber-200'
+            }">
+              ${player.num}
+            </div>
+            <span class="mt-1 px-2 py-0.5 rounded-md bg-slate-950/85 text-[10px] sm:text-xs font-bold text-white border border-white/15 whitespace-nowrap">
+              ${player.name}
+            </span>
+            <span class="text-[9px] font-bold tracking-wider text-amber-200 uppercase">${slot.label}</span>
+          `;
+
+          nodeBtn.addEventListener('click', () => {
+            tacticsState.selectedSlotId = slot.slotId;
+            sound.flip();
+            renderTacticalBoard();
+          });
+
+          rowDiv.appendChild(nodeBtn);
+        });
+
+        pitchSlotsEl.appendChild(rowDiv);
+      });
+
+      const activeSlotObj = rows.flat().find((s) => s.slotId === tacticsState.selectedSlotId) || rows[0][0];
+      const currentAssigned = getPlayerByNum(tacticsState.assignments[activeSlotObj.slotId]);
+      selectedSlotBadgeEl.textContent = `${activeSlotObj.label} • #${currentAssigned.num} ${currentAssigned.name}`;
+      tacticsFeedbackEl.textContent = `Editing ${activeSlotObj.label} slot (${currentAssigned.full}). Pick any squad member below to deploy.`;
+
+      benchRosterEl.innerHTML = '';
+      SQUAD_26_27.forEach((player) => {
+        const isCurrentHere = currentAssigned.num === player.num;
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-left border transition cursor-pointer ${
+          isCurrentHere
+            ? 'bg-amber-400/20 border-amber-400 text-white'
+            : 'bg-slate-950/75 hover:bg-slate-900 border-white/10 text-slate-200'
+        }`;
+
+        itemBtn.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 border border-amber-400/35 flex items-center justify-center text-xs font-extrabold text-amber-300 shrink-0">
+              ${player.num}
+            </span>
+            <div class="truncate">
+              <div class="text-xs sm:text-sm font-bold truncate">${player.full}</div>
+              <div class="text-[10px] text-slate-400">${player.pos} • ${player.nation}</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-emerald-300 ml-2 shrink-0">${player.rating}</span>
+        `;
+
+        itemBtn.addEventListener('click', () => {
+          tacticsState.assignments[activeSlotObj.slotId] = player.num;
+          sound.match();
+          renderTacticalBoard();
+        });
+
+        benchRosterEl.appendChild(itemBtn);
+      });
+
+      updateLineRatings();
+    }
+
+    formationButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.formation && FORMATIONS[btn.dataset.formation]) {
+          loadFormation(btn.dataset.formation);
+        }
+      });
+    });
+
+    resetXiBtn.addEventListener('click', () => {
+      sound.flip();
+      loadFormation(tacticsState.formation);
+    });
+
+    // =========================================================================
+    // 5. MADRIDISTA TRIVIA & CHANT BOARD
+    // =========================================================================
+    const TRIVIA_QUESTIONS = [
+      {
+        q: 'In which year was Real Madrid Club de Fútbol officially founded?',
+        options: ['1899', '1902', '1909', '1920'],
+        answer: 1,
+        note: 'Real Madrid was founded on March 6, 1902, and received the "Real" (Royal) title from King Alfonso XIII in 1920.'
+      },
+      {
+        q: 'How many European Cup / UEFA Champions League titles has Real Madrid won?',
+        options: ['12', '13', '14', '15'],
+        answer: 3,
+        note: 'Los Blancos hold the all-time record with 15 European Cups.'
+      },
+      {
+        q: 'Which stadium is home to Real Madrid in the Chamartín district?',
+        options: ['Estadio Metropolitano', 'Santiago Bernabéu', 'Vicente Calderón', 'La Cartuja'],
+        answer: 1,
+        note: 'The Santiago Bernabéu has been the club’s iconic home since opening in 1947.'
+      },
+      {
+        q: 'Which minute is famously immortalized in Madridista lore for Sergio Ramos’s 2014 Lisbon equalizer?',
+        options: ['88th minute', '90+3rd minute', '91st minute', '95th minute'],
+        answer: 1,
+        note: 'The 92:48 header in Lisbon sparked "La Décima" comeback magic.'
+      },
+      {
+        q: 'What royal color accents the classic Real Madrid crest alongside white and gold?',
+        options: ['Royal Purple', 'Sky Blue', 'Forest Green', 'Crimson Red'],
+        answer: 0,
+        note: 'Royal purple (morado) honors the historic banner of Castile.'
+      },
+      {
+        q: 'Who serves as club president of Real Madrid?',
+        options: ['Florentino Pérez', 'Ramón Calderón', 'Lorenzo Sanz', 'Santiago Bernabéu'],
+        answer: 0,
+        note: 'Florentino Pérez leads the club across its modern Galáctico and Bernabéu transformation eras.'
+      }
+    ];
+
+    const CHANTS = {
+      hala: '¡Hala Madrid y nada más! / Y nada más / ¡Hala Madrid! — The iconic centennial anthem ringing out across the Bernabéu.',
+      noventa: 'Noventa minuti en el Bernabéu son molto longo... — The legendary European night reminder that Chamartín never stops believing until the final whistle.',
+      campeones: '¡Así, así, así gana el Madrid! — The unmistakable rhythm of the Grada de Animación driving Los Blancos forward.'
+    };
+
+    const triviaState = {
+      index: 0,
+      score: 0,
+      answered: false
+    };
+
+    const triviaProgressEl = document.getElementById('trivia-progress');
+    const triviaScoreEl = document.getElementById('trivia-score');
+    const triviaQuestionEl = document.getElementById('trivia-question');
+    const triviaOptionsEl = document.getElementById('trivia-options');
+    const triviaExplanationEl = document.getElementById('trivia-explanation');
+    const triviaNextBtn = document.getElementById('trivia-next-btn');
+    const triviaResetBtn = document.getElementById('trivia-reset-btn');
+    const chantButtons = document.querySelectorAll('.chant-btn');
+    const chantBoxEl = document.getElementById('chant-box');
+
+    function renderTriviaQuestion() {
+      const item = TRIVIA_QUESTIONS[triviaState.index];
+      triviaState.answered = false;
+      triviaProgressEl.textContent = `Question ${triviaState.index + 1} of ${TRIVIA_QUESTIONS.length}`;
+      triviaScoreEl.textContent = `Score: ${triviaState.score} pts`;
+      triviaQuestionEl.textContent = item.q;
+      triviaExplanationEl.classList.add('hidden');
+      triviaExplanationEl.textContent = '';
+      triviaNextBtn.disabled = true;
+      triviaNextBtn.textContent =
+        triviaState.index === TRIVIA_QUESTIONS.length - 1 ? 'Finish Quiz' : 'Next Question';
+
+      triviaOptionsEl.innerHTML = '';
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'p-3.5 rounded-xl text-left text-xs sm:text-sm font-bold bg-slate-950/80 hover:bg-slate-900 border border-amber-400/25 text-white transition cursor-pointer';
+        btn.textContent = optText;
+
+        btn.addEventListener('click', () => {
+          if (triviaState.answered) return;
+          triviaState.answered = true;
+          triviaNextBtn.disabled = false;
+
+          const allOptionBtns = triviaOptionsEl.querySelectorAll('button');
+          allOptionBtns.forEach((b, bIdx) => {
+            b.disabled = true;
+            b.classList.remove('hover:bg-slate-900');
+            if (bIdx === item.answer) {
+              b.classList.add('bg-emerald-950/90', 'border-emerald-400', 'text-emerald-200');
+            } else if (bIdx === idx) {
+              b.classList.add('bg-rose-950/90', 'border-rose-400', 'text-rose-200');
+            } else {
+              b.classList.add('opacity-55');
+            }
+          });
+
+          if (idx === item.answer) {
+            triviaState.score += 100;
+            triviaScoreEl.textContent = `Score: ${triviaState.score} pts`;
+            sound.match();
+            triviaExplanationEl.textContent = `¡Correcto! (+100 pts) ${item.note}`;
+          } else {
+            sound.mismatch();
+            triviaExplanationEl.textContent = `Not quite — ${item.note}`;
+          }
+          triviaExplanationEl.classList.remove('hidden');
+        });
+
+        triviaOptionsEl.appendChild(btn);
+      });
+    }
+
+    triviaNextBtn.addEventListener('click', () => {
+      if (!triviaState.answered) return;
+      if (triviaState.index < TRIVIA_QUESTIONS.length - 1) {
+        triviaState.index += 1;
+        renderTriviaQuestion();
+      } else {
+        triviaQuestionEl.textContent = `Quiz Complete! Final Score: ${triviaState.score} / ${TRIVIA_QUESTIONS.length * 100} pts`;
+        triviaOptionsEl.innerHTML = '';
+        triviaExplanationEl.classList.remove('hidden');
+        triviaExplanationEl.textContent =
+          triviaState.score >= 400
+            ? 'True Galáctico knowledge! Click "Restart Quiz" anytime to test your memory again.'
+            : 'Solid Bernabéu shift! Click "Restart Quiz" to aim for a higher score.';
+        triviaNextBtn.disabled = true;
+      }
+    });
+
+    triviaResetBtn.addEventListener('click', () => {
+      triviaState.index = 0;
+      triviaState.score = 0;
+      sound.flip();
+      renderTriviaQuestion();
+    });
+
+    chantButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.chant;
+        if (key && CHANTS[key]) {
+          chantBoxEl.textContent = CHANTS[key];
+          sound.chantFanfare(key);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 6. SQUAD DIRECTORY & POSITION FILTERING
+    // =========================================================================
+    const squadGridEl = document.getElementById('squad-grid');
+    const filterButtons = document.querySelectorAll('.pos-filter-btn');
+    let activePosFilter = 'ALL';
+
+    function renderSquadGrid() {
+      squadGridEl.innerHTML = '';
+      const filtered =
+        activePosFilter === 'ALL'
+          ? SQUAD_26_27
+          : SQUAD_26_27.filter((p) => p.pos === activePosFilter);
+
+      filtered.forEach((player) => {
+        const card = document.createElement('div');
+        card.className =
+          'rounded-xl bg-slate-950/80 border border-amber-400/20 hover:border-amber-400/55 p-3.5 flex flex-col justify-between transition';
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-crest text-lg sm:text-xl font-extrabold text-amber-300">#${player.num}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-white/10 text-slate-200">${player.pos}</span>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white leading-tight">${player.full}</div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>${player.nation}</span>
+              <span class="font-bold text-emerald-300">OVR ${player.rating}</span>
+            </div>
+          </div>
+        `;
+        squadGridEl.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePosFilter = btn.dataset.pos || 'ALL';
+        filterButtons.forEach((b) => {
+          b.classList.toggle('mode-pill-active', b === btn);
+        });
+        sound.flip();
+        renderSquadGrid();
+      });
+    });
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    initMemoryGame('starter');
+    loadFormation('4-3-3');
+    renderTriviaQuestion();
+    renderSquadGrid();
+  </script>
+</body>
+</html>
